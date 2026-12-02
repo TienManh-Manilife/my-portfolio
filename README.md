@@ -1,20 +1,3 @@
-# NTM — Neural Universe V3
+# NGUYEN TIEN MANH - MY PORTFOLIO
 
-Static AI research portfolio · HTML/CSS/JS · GitHub Pages.
-
-## Local preview
-
-`python -m http.server 8000` then open http://localhost:8000/.
-
-## Features
-
-- Three featured research projects and four complementary projects.
-- Research case pages, interactive benchmark dashboard, synthetic PEP/RAG/ViT5 playgrounds.
-- VI/EN, dark/light, recruiter/experience mode, reduced motion, Ctrl/Cmd+K, print-ready CV.
-- No backend or model inference; optional public GitHub activity fetch only on user click.
-- All benchmark numbers are team-reported. No unsupported claims of individual ownership or publications.
-- The CV is a printable HTML profile, not an approved PDF. Open Graph SVG support varies by platform.
-
-## Deployment
-
-Deploy main / root using GitHub Pages. Keep .nojekyll and relative asset paths. Update cache query versions when changing CSS/JS.
+Open [Link](https://tienmanh-manilife.github.io/my-portfolio/index.html)
