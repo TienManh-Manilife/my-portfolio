@@ -2,15 +2,338 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const github='https://github.com/TienManh-Manilife/';
 const projects=[
-{title:'EH-RAG',sub:'Evidence-aware Hybrid RAG',category:'AI / NLP',filter:'ai',type:'TEAM PROJECT',color:'#67e8df',art:'rag',repo:'EH-RAG',featured:true,desc:'Trợ lý chăm sóc khách hàng tiếng Việt dựa trên tri thức doanh nghiệp giả lập, kết hợp truy xuất hybrid, đánh giá bằng chứng và chuyển tiếp nhân viên.',tags:['Python','BM25','BGE-M3','RRF','Ollama','Docker'],metrics:[['200','Câu hỏi benchmark'],['2','Luồng xử lý: AI / người']],points:['Hybrid retrieval: BM25 và BGE-M3, hợp nhất bằng RRF.','Evidence Score và Evidence Gate kiểm soát quá trình trả lời.','Kiểm soát quyền truy xuất, trích dẫn nguồn và quy trình human handoff.','Đánh giá retrieval-only, end-to-end và ablation; triển khai nội bộ với Streamlit và Ollama.']},
-{title:'HLK-ViT5',sub:'Long-context Text Summarization',category:'AI / NLP',filter:'ai',type:'TEAM PROJECT',color:'#b8a2ff',art:'nlp',repo:'NLP-HLK-ViT5',desc:'Pipeline tóm tắt báo chí tiếng Việt dài dựa trên ViT5-base; cải thiện bao phủ nội dung và tính nhất quán thông tin.',tags:['ViT5','MMR','PyTorch','NLP'],metrics:[['1024','Token đầu vào'],['0.5184','ROUGE-1']],points:['Đóng góp: thiết kế pipeline Selective Long-Context, MMR và reranker theo phân công trong README.','Chọn các chunk đại diện với salience scoring và MMR; giữ ngữ cảnh tối đa 1024 token.','Keyword-conditioned generation và factuality reranking dựa trên thực thể, con số.','README báo cáo kết quả trên 300 mẫu báo chí: ROUGE-1 = 0.5184, BERTScore F1 = 0.9008. Đây là kết quả thực nghiệm của nhóm.']},
-{title:'ALB-MTT',sub:'Adaptive Load Balancing',category:'DISTRIBUTED SYSTEMS',filter:'systems',type:'TEAM PROJECT',color:'#85b9ff',art:'network',repo:'adaptive-load-balancing',featured:true,desc:'Kiến trúc cân bằng tải Layer 7 thích nghi dựa trên quan sát đa chỉ số, định tuyến dự đoán và điều tiết đồng thời.',tags:['FastAPI','Docker','Python','Nginx','HAProxy'],metrics:[['144','Lượt benchmark'],['1 / 8','Hạng tổng hợp']],points:['Đóng góp theo README: gateway, dashboard, proxy, metrics, benchmark và kiến trúc ALB-MTT cùng nhóm.','Quan sát CPU, RAM, yêu cầu đồng thời, độ trễ và tỷ lệ lỗi.','Ước lượng chi phí tác vụ, điều tiết concurrency, FIFO admission và phục hồi khi backend gặp lỗi.','Kết quả 1/8 là xếp hạng tổng hợp trong thiết lập 8 phương pháp × 6 kịch bản × 3 lần lặp; không khẳng định tối ưu trong mọi môi trường.','Phương pháp dựa trên heuristic và phản hồi trực tuyến, không phải mô hình học sâu.']},
-{title:'MongoDB × MySQL',sub:'Large-scale Database Benchmark',category:'DATABASE ENGINEERING',filter:'systems',type:'TEAM PROJECT',color:'#8ce9ad',art:'db',repo:'mongodb-mysql-comparison',desc:'So sánh hiệu năng hai hệ quản trị trên cùng dữ liệu nhân khẩu giả lập và mô hình dữ liệu tương đương.',tags:['MongoDB','MySQL','Docker','Python'],metrics:[['5','Mức concurrency'],['5','Lần lặp/kịch bản']],points:['Sinh dữ liệu nhân khẩu giả lập, chuẩn bị cùng workload cho hai hệ quản trị.','Thiết lập secondary index và profile equivalent để tăng tính so sánh.','Thực nghiệm với concurrency 1, 4, 8, 16, 32; theo dõi CPU, RAM, Disk I/O.','Tự động hóa import, benchmark và tổng hợp kết quả. Không tuyên bố hệ quản trị nào luôn nhanh hơn.']},
-{title:'Room Detection',sub:'Fire Safety Drawing Analysis',category:'COMPUTER VISION',filter:'vision',type:'RESEARCH PROJECT',color:'#f1ad83',art:'floor',desc:'Tham gia nghiên cứu và tối ưu pipeline nhận dạng loại phòng, biểu tượng và đối tượng trên bản vẽ phòng cháy chữa cháy.',tags:['Computer Vision','PyTorch','FloorTrans','CubiCasa5K'],points:['Tập trung vào quy trình suy luận và nhận dạng đối tượng trên bản vẽ.','Hướng tới hỗ trợ các bước đánh giá an toàn.','Mô tả theo portfolio hiện tại; mã nguồn không công khai. Không công bố kết quả chưa được xác nhận.']},
-{title:'Woodblock Preprocessing',sub:'Image Enhancement Pipeline',category:'COMPUTER VISION',filter:'vision',type:'RESEARCH PROJECT',color:'#e4a1cf',art:'wood',desc:'Thiết kế pipeline tiền xử lý ảnh mộc bản nhằm chuẩn hóa dữ liệu đầu vào cho nhận dạng ký tự và hậu xử lý ngôn ngữ.',tags:['Python','OpenCV','Image Processing','OCR'],points:['Đảm nhiệm một thành phần của quy trình tiền xử lý ảnh mộc bản trong nhóm.','Hướng tới cải thiện chất lượng ảnh và chuẩn hóa đầu vào OCR.','Mô tả theo portfolio hiện tại; mã nguồn không công khai.']},
-{title:'Caro AI',sub:'Gomoku-style AI Engine',category:'CLASSICAL AI',filter:'ai',type:'TEAM PROJECT',color:'#e0d08a',art:'game',repo:'Caro-AI',desc:'Triển khai và so sánh thuật toán Minimax với Alpha-Beta Pruning trong trò chơi Caro, có bộ benchmark độc lập.',tags:['Python','Minimax','Alpha-Beta','Pygame'],points:['Tìm kiếm giới hạn độ sâu, đánh giá heuristic và sắp xếp nước đi.','Tổ chức logic bàn cờ, game state và move generator thành module riêng.','Giao diện console/Pygame và bộ thực nghiệm ghi kết quả CSV.']},
-{title:'Arkanoid',sub:'Object-oriented Game Development',category:'SOFTWARE ENGINEERING',filter:'software',type:'TEAM PROJECT',color:'#8da9ff',art:'bricks',repo:'Arkanoid',desc:'Game Java với nguyên lý OOP, design patterns, đa luồng và hệ thống lưu trạng thái, bảng xếp hạng.',tags:['Java','JavaFX','Swing','OOP'],points:['Áp dụng đóng gói, kế thừa, đa hình và trừu tượng.','README mô tả Singleton, Factory Method, Observer.','Có vòng lặp trò chơi, power-ups, lưu game và leaderboard.']},
-{title:'iTM0',sub:'First Independent Game',category:'SOFTWARE ENGINEERING',filter:'software',type:'INDIVIDUAL PROJECT',color:'#84e8bb',art:'code',repo:'iTM0',desc:'Dự án game cá nhân bằng C++ và SDL, luyện tập cấu trúc mã nguồn, đồ họa và vòng lặp sự kiện.',tags:['C++','SDL','Game Loop'],points:['Tổ chức các module graphics, move, event và main.','Quản lý trạng thái nhân vật, animation, event loop và tài nguyên đồ họa.','Dự án học tập cá nhân đầu tiên trong hành trình phát triển phần mềm.']}
+  {
+    "title": "PEP-detection",
+    "sub": "Proposed Enhanced Pipeline · Hán–Nôm Text Detection",
+    "category": "COMPUTER VISION",
+    "filter": "vision",
+    "type": "RESEARCH PROJECT · FORK",
+    "color": "#f3b48c",
+    "art": "wood",
+    "repo": "PEP-detection",
+    "featured": true,
+    "desc": "Tiền xử lý thích nghi cho ảnh mộc bản Hán–Nôm, hướng đến phát hiện vùng văn bản chính xác hơn mà không thay đổi detector.",
+    "tags": [
+      "Python",
+      "OpenCV",
+      "NumPy",
+      "Image Processing",
+      "PP-OCRv6"
+    ],
+    "metrics": [
+      [
+        "84.52%",
+        "mIoU · toàn tập"
+      ],
+      [
+        "+4.94 pp",
+        "So với ICICPE-2026"
+      ]
+    ],
+    "story": [
+      [
+        "Bài toán & ý tưởng",
+        "Ảnh mộc bản bị nghiêng, nền phức tạp, chiếu sáng không đều và nét khắc mờ. Thay vì thay detector, cải thiện đầu vào để tận dụng mô hình có sẵn."
+      ],
+      [
+        "Cải tiến cốt lõi",
+        "Global Deskew → Crop đa chiến lược → GP (ước lượng nền Gaussian, chuẩn hóa chiếu sáng) + CDE (CLAHE, Unsharp, White Top-hat). Kernel thích nghi theo kích thước ảnh."
+      ],
+      [
+        "Kết quả & đánh đổi",
+        "Trên 2.350 ảnh test, mIoU tăng từ 66,6599% (Raw) và 79,5789% (ICICPE-2026) lên 84,5237%; trên 2.201 ảnh có chữ đạt 88,3828%. Riêng Đại Nam thực lục, ICICPE-2026 vẫn cao hơn về mIoU."
+      ]
+    ],
+    "comparison": {
+      "label": "mIoU · 2.350 ảnh test",
+      "max": 100,
+      "rows": [
+        [
+          "Raw",
+          66.6599,
+          "66.66%"
+        ],
+        [
+          "ICICPE-2026",
+          79.5789,
+          "79.58%"
+        ],
+        [
+          "PEP",
+          84.5237,
+          "84.52%"
+        ]
+      ]
+    },
+    "points": [
+      "Phần nghiên cứu: pipeline tiền xử lý ảnh mộc bản; repository là bản fork của dự án nhóm, không tuyên bố sở hữu toàn bộ mã nguồn.",
+      "Giữ cố định PP-OCRv6 Medium Detection; PEP là tiền xử lý, không phải detector và không đánh giá độ chính xác nhận dạng ký tự.",
+      "401 ảnh validation dùng chọn cấu hình; 2.350 ảnh test độc lập từ Đại Nam thực lục, Tế Xuyên và BTHN. Toàn tập bao gồm 149 ảnh GT rỗng.",
+      "So với Raw: +17,8638 điểm phần trăm mIoU; so với ICICPE-2026: +4,9448 điểm phần trăm. F1 toàn tập đạt 88,2341%.",
+      "Ablation: bỏ Crop giảm 9,3248 điểm phần trăm mIoU; bỏ GP và CDE giảm 8,6953 điểm phần trăm. Hiệu quả khác nhau giữa các nguồn ảnh.",
+      "Nguồn: README và evaluation_summary.csv của PEP-detection; kết quả do nhóm báo cáo."
+    ]
+  },
+  {
+    "title": "EH-RAG",
+    "sub": "Evidence-aware Hybrid Retrieval-Augmented Generation",
+    "category": "AI / NLP / LLM",
+    "filter": "ai",
+    "type": "TEAM RESEARCH PROJECT",
+    "color": "#67e8df",
+    "art": "rag",
+    "repo": "EH-RAG",
+    "featured": true,
+    "desc": "Trợ lý chăm sóc khách hàng tiếng Việt có căn cứ, biết chuyển tiếp nhân viên khi thiếu bằng chứng hoặc cần xác minh.",
+    "tags": [
+      "Python",
+      "BM25",
+      "BGE-M3",
+      "RRF",
+      "Qwen3",
+      "Ollama"
+    ],
+    "metrics": [
+      [
+        "100%",
+        "Recall@5 · V200"
+      ],
+      [
+        "+13 pp",
+        "Overall Pass vs Lexical"
+      ]
+    ],
+    "story": [
+      [
+        "Bài toán & ý tưởng",
+        "RAG không chỉ cần tìm đúng tài liệu mà còn phải biết khi nào không nên trả lời. Kết hợp truy xuất, đánh giá bằng chứng và human-in-the-loop."
+      ],
+      [
+        "Cải tiến cốt lõi",
+        "BM25 + BGE-M3, RRF kết hợp Evidence Reranking; Evidence Gate hai ngưỡng, RBAC trước retrieval và kiểm tra đầu ra trước khi trả lời hoặc chuyển tiếp."
+      ],
+      [
+        "Kết quả & đánh đổi",
+        "200 câu hỏi: Recall@1 88,75%, Recall@5 100%, Handoff F1 88,89%; Overall Pass 81,50% so với Lexical 68,50%. Độ trễ cao hơn Lexical; lợi ích độc lập của Evidence Gate chưa được chứng minh."
+      ]
+    ],
+    "comparison": {
+      "label": "Overall Pass · End-to-End V200",
+      "max": 100,
+      "rows": [
+        [
+          "Lexical",
+          68.5,
+          "68.50%"
+        ],
+        [
+          "Dense-only",
+          77.5,
+          "77.50%"
+        ],
+        [
+          "Std. Hybrid",
+          82,
+          "82.00%"
+        ],
+        [
+          "EH-RAG",
+          81.5,
+          "81.50%"
+        ]
+      ]
+    },
+    "points": [
+      "Evidence Score E = 0,55C + 0,45S; RRF kết hợp điểm thưởng bằng chứng +0,03E. Hai ngưỡng 0,24 và 0,38 kiểm soát generation và handoff.",
+      "Benchmark V200 gồm 160 câu có căn cứ và 40 câu cần chuyển tiếp, 4 cấu hình retrieval-only và 5 cấu hình end-to-end; 1.800 lượt xử lý.",
+      "So với Lexical: Recall@1 tăng 7,50 điểm phần trăm, Overall Pass tăng 13 điểm phần trăm, chuyển tiếp nhầm giảm từ 26 xuống 10.",
+      "Không bỏ sót 40 trường hợp cần chuyển tiếp trong tập thử. Standard Hybrid và w/o Gate đạt Overall Pass 82%, cao hơn EH-RAG Full 0,5 điểm phần trăm; không khẳng định Full thắng mọi tiêu chí.",
+      "Triển khai nội bộ bằng Streamlit, Ollama, SQLite và Docker Compose với quy trình khách hàng/nhân viên/quản trị; dữ liệu doanh nghiệp giả lập.",
+      "Nguồn: README, metrics_summary.csv và paired_comparison.csv. Kết quả nhóm báo cáo; dữ liệu dự đoán chi tiết của lượt chạy không còn đầy đủ."
+    ]
+  },
+  {
+    "title": "NLP-HLK-ViT5",
+    "sub": "Long-context Vietnamese Text Summarization",
+    "category": "NLP / GENERATIVE AI",
+    "filter": "ai",
+    "type": "TEAM RESEARCH PROJECT",
+    "color": "#b8a2ff",
+    "art": "nlp",
+    "repo": "NLP-HLK-ViT5",
+    "featured": true,
+    "desc": "Pipeline tóm tắt báo chí tiếng Việt dài dựa trên ViT5-base, tập trung khắc phục giới hạn ngữ cảnh và sai lệch thông tin.",
+    "tags": [
+      "ViT5",
+      "PyTorch",
+      "MMR",
+      "Transformers",
+      "NLP"
+    ],
+    "metrics": [
+      [
+        "1024",
+        "Token đầu vào"
+      ],
+      [
+        "+4.77 pp",
+        "ROUGE-1 vs vit5-news"
+      ]
+    ],
+    "story": [
+      [
+        "Bài toán & ý tưởng",
+        "Cắt văn bản ở 256–512 token dễ bỏ sót nội dung giữa/cuối bài. Mô hình sinh cũng có thể nhầm tên riêng và số liệu. Chọn lọc ngữ cảnh thay vì chỉ lấy phần đầu."
+      ],
+      [
+        "Cải tiến cốt lõi",
+        "Sentence-aware chunking, chấm điểm salience và MMR chọn tối đa 4 chunk; keyword-conditioned generation; sinh 5 ứng viên rồi rerank theo tính nhất quán thực thể và con số."
+      ],
+      [
+        "Kết quả & đánh đổi",
+        "Trên 300 mẫu báo chí: ROUGE-1 0,5184, BERTScore F1 0,9008, Number Consistency 98,54%. Hallucination Rate giảm từ 45,53% xuống 39,04% so với vit5-news; inference chậm hơn."
+      ]
+    ],
+    "comparison": {
+      "label": "ROUGE-1 · 300 mẫu báo chí",
+      "max": 1,
+      "rows": [
+        [
+          "ViT5 SFT",
+          0.4321,
+          "0.4321"
+        ],
+        [
+          "ViT5-news",
+          0.4707,
+          "0.4707"
+        ],
+        [
+          "HLK-ViT5",
+          0.5184,
+          "0.5184"
+        ]
+      ]
+    },
+    "points": [
+      "Đóng góp cá nhân được README ghi nhận: thiết kế pipeline Selective Long-Context, MMR và Reranker.",
+      "Chunk theo câu với overlap 1 câu; chọn tối đa 4 chunk đại diện, bảo toàn thứ tự gốc và giới hạn prompt 1.024 token.",
+      "Fine-tune ViT5-base; định hướng bằng từ khóa, tạo 5 ứng viên và xếp hạng lại theo factuality.",
+      "ROUGE-2 = 0,2932; ROUGE-L = 0,3434; Entity Precision = 81,81%; Contradiction Rate = 2,11%.",
+      "So với Nishikyen/vit5-vietnamese-news: ROUGE-1 +0,0477; Hallucination Rate −6,49 điểm phần trăm; thời gian inference 8,0535 s so với 3,5313 s. Đánh đổi độ trễ lấy chất lượng.",
+      "Nguồn: README và benchmark 300 mẫu của nhóm; không suy rộng ra mọi tập dữ liệu."
+    ],
+    "model": "https://huggingface.co/tmanh217/hlk-vit5"
+  },
+  {
+    "title": "Adaptive Load Balancing",
+    "sub": "ALB-MTT · Distributed Systems",
+    "category": "SYSTEM DESIGN",
+    "filter": "systems",
+    "type": "TEAM PROJECT",
+    "color": "#85b9ff",
+    "art": "network",
+    "repo": "adaptive-load-balancing",
+    "desc": "Kiến trúc cân bằng tải Layer 7: quan sát đa chỉ số, định tuyến dự đoán và điều tiết đồng thời.",
+    "tags": [
+      "FastAPI",
+      "Docker",
+      "Python",
+      "Nginx"
+    ],
+    "metrics": [
+      [
+        "144",
+        "Lượt benchmark"
+      ],
+      [
+        "1 / 8",
+        "Hạng tổng hợp"
+      ]
+    ],
+    "points": [
+      "Đóng góp theo README: gateway, dashboard, proxy, metrics, benchmark và ALB-MTT cùng nhóm.",
+      "Quan sát CPU, RAM, latency, concurrency và error rate; routing dự đoán, FIFO admission, failure recovery.",
+      "Xếp hạng 1/8 trong thiết lập 8 phương pháp × 6 kịch bản × 3 lần; không khẳng định tối ưu mọi môi trường. Phương pháp heuristic, không phải deep learning."
+    ]
+  },
+  {
+    "title": "MongoDB × MySQL",
+    "sub": "Database Design & Performance Comparison",
+    "category": "DATABASE ENGINEERING",
+    "filter": "systems",
+    "type": "TEAM PROJECT",
+    "color": "#8ce9ad",
+    "art": "db",
+    "repo": "mongodb-mysql-comparison",
+    "desc": "Thiết kế CSDL nhân khẩu: mô hình quan hệ chuẩn hóa và mô hình document; đối chiếu schema, index và hiệu năng cùng workload.",
+    "tags": [
+      "MySQL",
+      "MongoDB",
+      "Schema Design",
+      "Indexing"
+    ],
+    "metrics": [
+      [
+        "2",
+        "Mô hình dữ liệu"
+      ],
+      [
+        "5",
+        "Mức concurrency"
+      ]
+    ],
+    "points": [
+      "MySQL: 6 bảng quản lý đơn vị hành chính, hộ gia đình, nhân khẩu, thành viên và lịch sử cư trú; PK, FK, unique index.",
+      "MongoDB: profile equivalent ánh xạ bảng sang collection; profile optimized gộp thông tin thành viên và lịch sử cư trú vào document nhân khẩu để hỗ trợ truy vấn đọc.",
+      "Benchmark sử dụng dữ liệu giả lập, secondary index, concurrency 1/4/8/16/32 và 5 lần lặp; theo dõi CPU, RAM, Disk I/O.",
+      "Profile optimized thiên về đọc, không triển khai đầy đủ transaction cập nhật hộ/cư trú. Không kết luận hệ quản trị nào luôn nhanh hơn."
+    ]
+  },
+  {
+    "title": "CaroAI",
+    "sub": "Gomoku-style Search Engine",
+    "category": "CLASSICAL AI / ALGORITHMS",
+    "filter": "ai",
+    "type": "TEAM PROJECT",
+    "color": "#e0d08a",
+    "art": "game",
+    "repo": "Caro-AI",
+    "desc": "So sánh Minimax và Alpha-Beta Pruning; thiết kế heuristic và move ordering cho trò chơi Caro.",
+    "tags": [
+      "Python",
+      "Minimax",
+      "Alpha-Beta",
+      "Pygame"
+    ],
+    "points": [
+      "Tìm kiếm giới hạn độ sâu, hàm đánh giá heuristic và sắp xếp nước đi.",
+      "Tách logic bàn cờ, game state và move generator thành module.",
+      "Console/Pygame và benchmark độc lập xuất CSV."
+    ]
+  },
+  {
+    "title": "Arkanoid",
+    "sub": "Object-oriented Game Development",
+    "category": "SOFTWARE ENGINEERING",
+    "filter": "software",
+    "type": "TEAM PROJECT",
+    "color": "#8da9ff",
+    "art": "bricks",
+    "repo": "Arkanoid",
+    "desc": "Game Java thể hiện OOP, design patterns, đa luồng, quản lý trạng thái và lưu tiến trình.",
+    "tags": [
+      "Java",
+      "JavaFX",
+      "Swing",
+      "OOP"
+    ],
+    "points": [
+      "Áp dụng đóng gói, kế thừa, đa hình và trừu tượng.",
+      "Singleton, Factory Method, Observer theo README.",
+      "Game loop, power-ups, lưu game và leaderboard."
+    ]
+  }
 ];
 // All graphics are illustrative SVG diagrams, not screenshots or benchmark plots.
 function visual(kind){const node=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#111d30" stroke="currentColor" stroke-opacity=".75"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="11" fill="#ecf4ff" font-family="monospace">${t}</text>`;const path=(d)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7" class="trace"/>`;let s='';
@@ -19,18 +342,22 @@ else if(kind==='nlp'){s=node(24,77,100,46,'DOCUMENT')+path('M124 100H165M215 100
 else if(kind==='network'){s=path('M112 100H190M310 100H370V48H412M370 100H412M370 100V152H412')+node(25,82,87,36,'CLIENT')+node(190,73,120,54,'GATEWAY')+node(412,31,100,34,'BACKEND A')+node(412,83,100,34,'BACKEND B')+node(412,135,100,34,'BACKEND C')+path('M462 169V187H250V127');}
 else if(kind==='db'){for(let j=0;j<2;j++){const x=110+j*290;s+=`<g transform="translate(${x} 50)" fill="#142334" stroke="currentColor"><path d="M-65 12V96C-65 120 65 120 65 96V12"/><ellipse cx="0" cy="12" rx="65" ry="20"/><path d="M-65 44C-65 68 65 68 65 44M-65 74C-65 98 65 98 65 74" fill="none" opacity=".6"/></g><text x="${x}" y="${j?178:178}" fill="#ecf4ff" text-anchor="middle" font-size="12" font-family="monospace">${j?'MySQL':'MongoDB'}</text>`;}s+=path('M180 100H230M325 100H335')+node(230,82,95,36,'COMPARE');}
 else if(kind==='floor'){s=`<g fill="#192c3b" stroke="currentColor" stroke-width="2"><rect x="124" y="32" width="312" height="136" rx="3"/><rect x="131" y="39" width="112" height="53" fill="#67e8df24"/><rect x="250" y="39" width="83" height="53" fill="#b197ff26"/><rect x="340" y="39" width="89" height="122" fill="#fa92d829"/><rect x="131" y="112" width="112" height="49" fill="#b197ff25"/><rect x="250" y="112" width="83" height="49" fill="#67e8df20"/></g><g fill="#f1f6fa" font-size="10" font-family="monospace"><text x="147" y="69">ROOM A</text><text x="261" y="69">ROOM B</text><text x="355" y="105">ROOM C</text><text x="147" y="140">ROOM D</text></g><path d="M134 100H334" stroke="#67e8df" stroke-width="2" stroke-dasharray="7 5"/>`;}
-else if(kind==='wood'){s=`<rect x="108" y="40" width="126" height="120" rx="6" fill="#5f493e" stroke="currentColor"/><rect x="326" y="40" width="126" height="120" rx="6" fill="#d9cbb2" stroke="currentColor"/>`;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const glyph=['文','字','木','本','古','學'][((i*3+j)%6)];s+=`<text x="${125+j*36}" y="${65+i*26}" fill="#c2a487" opacity="${.5+(i%3)*.1}" font-size="21">${glyph}</text><text x="${343+j*36}" y="${65+i*26}" fill="#26232a" font-size="21">${glyph}</text>`;}s+=path('M248 100H312')+`<text x="280" y="91" font-family="monospace" font-size="10" text-anchor="middle" fill="currentColor">OCR</text>`;}
+else if(kind==='wood'){s=`<rect x="108" y="40" width="126" height="120" rx="6" fill="#5f493e" stroke="currentColor"/><rect x="326" y="40" width="126" height="120" rx="6" fill="#d9cbb2" stroke="currentColor"/>`;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const glyph=['文','字','木','本','古','學'][((i*3+j)%6)];s+=`<text x="${125+j*36}" y="${65+i*26}" fill="#c2a487" opacity="${.5+(i%3)*.1}" font-size="21">${glyph}</text><text x="${343+j*36}" y="${65+i*26}" fill="#26232a" font-size="21">${glyph}</text>`;}s+=`<g stroke="currentColor" stroke-width="1.2" fill="none" opacity=".8">${Array.from({length:4},(_,i)=>`<rect x="337" y="${46+i*26}" width="103" height="24" rx="2"/>`).join('')}</g>`+path('M248 100H312')+`<text x="280" y="91" font-family="monospace" font-size="10" text-anchor="middle" fill="currentColor">OCR</text>`;}
 else if(kind==='game'){for(let i=0;i<9;i++){s+=`<path d="M${208+i*18} 28V172M208 ${28+i*18}H352" stroke="currentColor" opacity=".42"/>`;}for(const [x,y,g] of [[2,2,'X'],[3,3,'X'],[4,4,'X'],[3,2,'O'],[5,5,'O'],[4,2,'O']])s+=`<text x="${208+x*18}" y="${28+y*18+5}" text-anchor="middle" fill="${g==='X'?'#67e8df':'#b197ff'}" font-size="19" font-family="monospace">${g}</text>`;s+=path('M244 64L298 118');}
 else if(kind==='bricks'){for(let i=0;i<7;i++)for(let j=0;j<3;j++){s+=`<rect x="${118+i*47}" y="${32+j*22}" width="40" height="15" rx="3" fill="currentColor" opacity="${.25+j*.22}"/>`;}s+=`<rect x="237" y="165" width="86" height="7" rx="3" fill="currentColor"/><circle cx="320" cy="115" r="6" fill="#fff" class="orbit-dot"/>`+path('M280 165L320 115L390 62');}
 else{s=node(110,36,340,128,'')+`<g font-size="13" font-family="monospace"><text x="132" y="64" fill="#67e8df">#include &lt;SDL.h&gt;</text><text x="132" y="89" fill="#c0c9e1">while (running) {</text><text x="150" y="112" fill="#b197ff">update(); render();</text><text x="132" y="138" fill="#c0c9e1">}</text></g>`;}
 return `<svg class="visual-svg" viewBox="0 0 560 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`;}
 const tags=a=>a.map(x=>`<span>${x}</span>`).join('');const metrics=a=>(a||[]).map(([v,l])=>`<div class="metric"><b>${v}</b><small>${l}</small></div>`).join('');
-$('#projects').innerHTML=projects.map((p,i)=>`<article class="project reveal ${p.featured?'featured':''}" data-category="${p.filter}" style="--project-color:${p.color}"><div class="project-visual"><span class="visual-index">${String(i+1).padStart(2,'0')} / ${p.category}</span>${visual(p.art)}<span class="visual-caption">CONCEPT DIAGRAM / ${p.art.toUpperCase()}</span></div><div class="project-body"><div class="project-meta"><span>${p.type}</span><span>${p.repo?'PUBLIC REPO':'RESEARCH'}</span></div><h3>${p.title}</h3><p style="color:#e0e6f3;font-weight:600;margin-bottom:8px">${p.sub}</p><p>${p.desc}</p><div class="tags">${tags(p.tags)}</div>${p.metrics?`<div class="metric-row">${metrics(p.metrics)}</div>`:''}<div class="project-actions"><button class="details-btn" data-project="${i}">Chi tiết dự án ↗</button>${p.repo?`<a class="repo-link" href="${github+p.repo}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:'<span class="repo-link">Không công khai mã nguồn</span>'}</div></div></article>`).join('');
+const storyMarkup=items=>'<div class="case-story">'+items.map(([heading,copy])=>'<div class="case-block"><h4>'+heading+'</h4><p>'+copy+'</p></div>').join('')+'</div>';
+const comparisonMarkup=c=>'<div class="case-comparison"><h4>'+c.label+'</h4>'+c.rows.map(([name,v,label],i)=>'<div class="compare-row '+(i===c.rows.length-1?'proposed':'')+'"><div class="compare-label"><span>'+name+'</span><b>'+label+'</b></div><div class="compare-track"><span style="--bar-width:'+Math.min(100,v/c.max*100)+'%"></span></div></div>').join('')+'<small>So sánh theo kết quả báo cáo của nhóm.</small></div>';
+const renderProject=(p,i)=>`<article class="project reveal ${p.featured?'core-project':'support-project'}" data-category="${p.filter}" style="--project-color:${p.color}"><div class="project-visual"><span class="visual-index">${String(i+1).padStart(2,'0')} / ${p.category}</span>${visual(p.art)}<span class="visual-caption">CONCEPT DIAGRAM / ${p.art.toUpperCase()}</span></div><div class="project-body"><div class="project-meta"><span>${p.type}</span><span>${p.featured?'FEATURED CASE STUDY':'SUPPORTING SKILL'}</span></div><h3>${p.title}</h3><p style="color:#e0e6f3;font-weight:600;margin-bottom:8px">${p.sub}</p><p>${p.desc}</p>${p.story?storyMarkup(p.story.slice(0,2)):''}${p.comparison?comparisonMarkup(p.comparison):''}<div class="tags">${tags(p.tags)}</div>${p.metrics?`<div class="metric-row">${metrics(p.metrics)}</div>`:''}<div class="project-actions"><button class="details-btn" data-project="${i}">${p.featured?'Khám phá case study':'Chi tiết dự án'} ↗</button>${p.repo?`<a class="repo-link" href="${github+p.repo}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:'<span class="repo-link">Không công khai mã nguồn</span>'}</div></div></article>`;
+$('#projects').innerHTML=projects.map((p,i)=>p.featured?renderProject(p,i):'').join('');
+$('#supporting-projects').innerHTML=projects.map((p,i)=>!p.featured?renderProject(p,i):'').join('');
 const dialog=$('#detail');let previousFocus;
-$$('.details-btn').forEach(b=>b.addEventListener('click',()=>{const p=projects[Number(b.dataset.project)];previousFocus=b;$('#detail-category').textContent=p.category+' / '+p.type;$('#detail-title').textContent=p.title+' — '+p.sub;$('#detail-desc').textContent=p.desc;$('#detail-points').innerHTML='<h3>Điểm nổi bật kỹ thuật</h3><ul>'+p.points.map(t=>`<li>${t}</li>`).join('')+'</ul>';$('#detail-metrics').innerHTML=metrics(p.metrics);$('#detail-tags').innerHTML=tags(p.tags);$('#detail-link').innerHTML=p.repo?`<a class="btn primary" href="${github+p.repo}" target="_blank" rel="noopener noreferrer">Xem mã nguồn & README ↗</a>`:'<small>Mô tả công khai, không kèm mã nguồn nội bộ.</small>';dialog.showModal();$('#close-detail').focus();}));$('#close-detail').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>previousFocus?.focus());
-$$('.filter').forEach(b=>b.addEventListener('click',()=>{$$('.filter').forEach(f=>{f.classList.toggle('active',f===b);f.setAttribute('aria-pressed',String(f===b))});let n=0;$$('.project').forEach(p=>{p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter;if(!p.hidden){n++;p.classList.add('shown')}});$('#project-count').textContent=String(n).padStart(2,'0')+' PROJECTS';}));
+$$('.details-btn').forEach(b=>b.addEventListener('click',()=>{const p=projects[Number(b.dataset.project)];previousFocus=b;$('#detail-category').textContent=p.category+' / '+p.type;$('#detail-title').textContent=p.title+' — '+p.sub;$('#detail-desc').textContent=p.desc;$('#detail-points').innerHTML=(p.story?storyMarkup(p.story):'')+'<h3>'+ (p.featured?'Phương pháp, thực nghiệm & giới hạn':'Kỹ năng & điểm nổi bật')+'</h3><ul>'+p.points.map(t=>`<li>${t}</li>`).join('')+'</ul>'+(p.comparison?comparisonMarkup(p.comparison):'');$('#detail-metrics').innerHTML=metrics(p.metrics);$('#detail-tags').innerHTML=tags(p.tags);$('#detail-link').innerHTML=p.repo?`<a class="btn primary" href="${github+p.repo}" target="_blank" rel="noopener noreferrer">Xem mã nguồn & README ↗</a>`:'<small>Mô tả công khai, không kèm mã nguồn nội bộ.</small>';if(p.model)$('#detail-link').insertAdjacentHTML('beforeend',' <a class="btn secondary" href="'+p.model+'" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>');dialog.showModal();$('#close-detail').focus();}));$('#close-detail').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>previousFocus?.focus());
+// Projects are now grouped by research priority, not a shared filter.
 const motionMedia=matchMedia('(prefers-reduced-motion: reduce)');let reduce=motionMedia.matches;try{const v=localStorage.getItem('ntm-motion');if(v!==null)reduce=v==='off'||motionMedia.matches}catch{};function syncMotion(){document.documentElement.classList.toggle('no-motion',reduce);$('#motion').setAttribute('aria-pressed',String(reduce));$('#motion').setAttribute('aria-label',reduce?'Bật chuyển động':'Tắt chuyển động');$('#motion').textContent=reduce?'○':'◉';}syncMotion();$('#motion').addEventListener('click',()=>{reduce=!reduce;syncMotion();try{localStorage.setItem('ntm-motion',reduce?'off':'on')}catch{};if(reduce){$('#role').textContent=roles[0];draw(0)}else startCanvas()});motionMedia.addEventListener?.('change',e=>{if(e.matches){reduce=true;syncMotion();draw(0)}});
-const roles=['AI & Computer Vision','Natural Language Processing','Research & System Design','Software Engineering'];let ri=0,ch=roles[0].length,back=true,wait=14;setInterval(()=>{if(reduce)return;if(wait>0){wait--;return}const r=roles[ri];ch+=back?-1:1;$('#role').textContent=r.slice(0,ch);if(ch===0&&back){ri=(ri+1)%roles.length;back=false;wait=3}else if(ch===r.length&&!back){back=true;wait=22}},85);
+const roles=['AI & Computer Vision','Natural Language Processing','Deep Learning & Applied AI','AI Research & Evaluation'];let ri=0,ch=roles[0].length,back=true,wait=14;setInterval(()=>{if(reduce)return;if(wait>0){wait--;return}const r=roles[ri];ch+=back?-1:1;$('#role').textContent=r.slice(0,ch);if(ch===0&&back){ri=(ri+1)%roles.length;back=false;wait=3}else if(ch===r.length&&!back){back=true;wait=22}},85);
 const revealObserver='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');revealObserver.unobserve(e.target)}}),{threshold:.07}):null;if(revealObserver){document.documentElement.classList.add('js');$$('.reveal').forEach(e=>revealObserver.observe(e))}else $$('.reveal').forEach(e=>e.classList.add('shown'));
 const navLinks=$$('.navlinks a');const sections=navLinks.map(a=>$(a.getAttribute('href')));let scrollPending=false;function onScroll(){const y=window.scrollY,max=document.documentElement.scrollHeight-innerHeight;$('.progress').style.transform=`scaleX(${max>0?y/max:0})`;$('.backtop').classList.toggle('visible',y>500);let curr=-1;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)curr=i});navLinks.forEach((a,i)=>a.classList.toggle('current',i===curr));scrollPending=false}addEventListener('scroll',()=>{if(!scrollPending){scrollPending=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();$('.backtop').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));$('.menu').addEventListener('click',()=>{const open=$('#navlinks').classList.toggle('open');$('.menu').setAttribute('aria-expanded',String(open));$('.menu').textContent=open?'×':'☰'});navLinks.forEach(a=>a.addEventListener('click',()=>{$('#navlinks').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');$('.menu').textContent='☰'}));$('#year').textContent=new Date().getFullYear();
 if(matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{if(reduce)return;document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});$$('.project').forEach(el=>{el.addEventListener('pointermove',e=>{if(reduce)return;const r=el.getBoundingClientRect();el.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*6)+'deg');el.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*6)+'deg')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})});const m=$('.magnetic');m.addEventListener('pointermove',e=>{if(reduce)return;const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.10}px,${(e.clientY-r.top-r.height/2)*.13}px)`});m.addEventListener('pointerleave',()=>m.style.transform='');}
