@@ -8,6 +8,7 @@
       name="description"
       content="Portfolio Nguyễn Tiến Mạnh — AI, Computer Vision, Natural Language Processing và nghiên cứu ứng dụng."
     />
+    <meta property="og:type" content="website"><meta property="og:title" content="NTM | Neural Universe — AI Research Portfolio"><meta property="og:description" content="Computer Vision · NLP · Evidence-aware AI · Research case studies"><meta property="og:url" content="https://tienmanh-manilife.github.io/my-portfolio/"><meta property="og:image" content="https://tienmanh-manilife.github.io/my-portfolio/assets/og.svg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://tienmanh-manilife.github.io/my-portfolio/"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
     <title>Nguyễn Tiến Mạnh — AI · NLP · Computer Vision Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,10 +16,12 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/style.css?v=2.2" />
-    <script defer src="./js/script.js?v=2.2"></script>
+    <link rel="stylesheet" href="./css/style.css?v=3.0" />
+    <script defer src="./js/script.js?v=3.0"></script>
+    <link rel="stylesheet" href="./css/v3.css?v=3.0"><script defer src="./js/v3.js?v=3.0"></script>
   </head>
   <body>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div id="cinematic-intro" hidden aria-hidden="true"><div class="intro-ring"></div><b>NTM<span>.</span></b><small>INITIALIZING / NEURAL UNIVERSE</small></div><div id="cursor-orb" aria-hidden="true"></div>
     <a class="skip" href="#main">Đến nội dung</a>
     <div class="progress" aria-hidden="true"></div>
     <div class="noise" aria-hidden="true"></div>
@@ -40,7 +43,7 @@
           <a href="#about">Giới thiệu</a><a href="#work">Dự án</a
           ><a href="#stack">Kỹ năng</a><a href="#journey">Hành trình</a>
         </div>
-        <div class="nav-end">
+        <div class="nav-end"><button class="utility" id="command-open" aria-label="Command palette" title="Ctrl+K">⌕</button><button class="utility" id="language" aria-label="Switch language">EN</button><button class="utility" id="theme" aria-label="Toggle theme" title="Light / Dark">☼</button><button class="utility" id="mode" aria-label="Toggle recruiter mode" title="Recruiter / Experience">CV</button>
           <button
             id="motion"
             class="motion"
@@ -122,7 +125,7 @@
         </div>
         <a class="scroll-cue" href="#about"
           ><span class="mouse"></span> SCROLL TO EXPLORE <span>↓</span></a
-        ><span class="hero-index">01 — 06</span>
+        ><span class="hero-index">01 — 10</span>
       </section>
       <div class="marquee" aria-label="Công nghệ tiêu biểu">
         <div class="marquee-track" aria-hidden="true">
@@ -189,9 +192,10 @@
           </article>
         </div>
       </section>
+<section id="interests" class="section wrap "><div class="section-head reveal"><span class="section-no">02 / RESEARCH INTERESTS</span><h2><span class="gradient" data-vi="Những câu hỏi mình muốn giải." data-en="Questions I want to solve.">Những câu hỏi mình muốn giải.</span></h2><p data-vi="Ba hướng nghiên cứu, một quy trình: đặt giả thuyết, thiết kế phương pháp, đo lường và cải tiến." data-en="Three research directions, one loop: hypothesize, design, evaluate, iterate.">Ba hướng nghiên cứu, một quy trình: đặt giả thuyết, thiết kế phương pháp, đo lường và cải tiến.</p></div><div class="interest-grid"><a class="interest panel reveal" style="--project-color:#f3b48c" href="./research/pep.html"><span class="interest-glyph">◈</span><h3>Computer Vision</h3><p data-vi="Ảnh khó, dữ liệu di sản và biểu diễn thị giác đáng tin cậy." data-en="Challenging images, cultural heritage and reliable visual representations.">Ảnh khó, dữ liệu di sản và biểu diễn thị giác đáng tin cậy.</p><small>PEP-detection ↗</small></a><a class="interest panel reveal" style="--project-color:#67e8df" href="./research/eh-rag.html"><span class="interest-glyph">⌘</span><h3>AI / Retrieval</h3><p data-vi="Hệ thống có căn cứ, biết khi nào cần chuyển tiếp." data-en="Grounded systems that know when to escalate.">Hệ thống có căn cứ, biết khi nào cần chuyển tiếp.</p><small>EH-RAG ↗</small></a><a class="interest panel reveal" style="--project-color:#b8a2ff" href="./research/hlk-vit5.html"><span class="interest-glyph">文</span><h3>NLP / Generative AI</h3><p data-vi="Ngữ cảnh dài, tóm tắt và tính nhất quán dữ kiện." data-en="Long context, summarization and factual consistency.">Ngữ cảnh dài, tóm tắt và tính nhất quán dữ kiện.</p><small>HLK-ViT5 ↗</small></a></div></section>
       <section class="section wrap" id="work">
         <div class="section-head reveal">
-          <span class="section-no">02 / FEATURED RESEARCH · AI / NLP / CV</span>
+          <span class="section-no">03 / FEATURED RESEARCH · AI / NLP / CV</span>
           <h2>Ý tưởng thành <span class="gradient">hiện thực.</span></h2>
           <p>
             Ba dự án trọng tâm: từ xử lý ảnh di sản, truy xuất tri thức đến tóm
@@ -206,7 +210,7 @@
             >Khám phá kỹ năng bổ trợ ↓</a
           >
         </div>
-        <div id="projects" class="projects primary-projects"></div>
+        <div id="projects" class="projects primary-projects"></div><div class="research-links reveal"><a class="btn secondary" href="./research/pep.html">PEP-detection · Case study ↗</a><a class="btn secondary" href="./research/eh-rag.html">EH-RAG · Case study ↗</a><a class="btn secondary" href="./research/hlk-vit5.html">NLP-HLK-ViT5 · Case study ↗</a></div>
         <noscript
           ><p>
             Bật JavaScript để xem các case study. Mã nguồn có tại
@@ -214,9 +218,18 @@
           </p></noscript
         >
       </section>
+<section id="playground" class="section wrap playground"><div class="section-head reveal"><span class="section-no">04 / AI PLAYGROUND</span><h2><span class="gradient" data-vi="Khám phá bên trong thuật toán." data-en="Explore the algorithms.">Khám phá bên trong thuật toán.</span></h2><p data-vi="Ba mô phỏng tương tác chạy ngay trong trình duyệt; không thực thi mô hình thật và không sử dụng dữ liệu cá nhân." data-en="Three browser-based interactive illustrations; no live model inference or personal data.">Ba mô phỏng tương tác chạy ngay trong trình duyệt; không thực thi mô hình thật và không sử dụng dữ liệu cá nhân.</p></div>
+<div class="play-tabs" role="group" aria-label="Playground"><button class="play-tab active" data-play="pep" aria-pressed="true">01 · PEP</button><button class="play-tab" data-play="rag" aria-pressed="false">02 · EH-RAG</button><button class="play-tab" data-play="nlp" aria-pressed="false">03 · HLK-ViT5</button></div>
+<div class="play-panel panel" id="play-pep">
+<div class="play-header"><div><span class="mono" style="color:#f3b48c">COMPUTER VISION / SIMULATION</span><h3>PEP · Before / After</h3><p data-vi="Kéo thanh trượt và chọn bước xử lý để khám phá nguyên lý." data-en="Drag the slider and choose a stage to explore the idea.">Kéo thanh trượt và chọn bước xử lý để khám phá nguyên lý.</p></div><a class="repo-link" href="./research/pep.html">Case study ↗</a></div>
+<div class="play-grid"><div><div id="pep-view" class="pep-view" aria-label="Illustrative woodblock comparison"><div id="pep-raw" class="wood-layer raw-wood"></div><div id="pep-processed" class="wood-layer processed-wood"></div><div class="pep-divider" id="pep-divider"><b>↔</b></div><span class="pep-label raw-label">RAW</span><span id="pep-stage-label" class="pep-label after-label">PEP + DETECT</span></div><label class="range-label" for="pep-split"><span data-vi="So sánh ảnh minh họa" data-en="Illustration comparison">So sánh ảnh minh họa</span></label><input id="pep-split" type="range" min="0" max="100" value="50" aria-label="Before and after split"></div><div class="play-controls"><span class="mono">STAGES / 05</span><div class="stage-buttons" role="group" aria-label="PEP stages"><button class="stage-btn " data-stage="0" aria-pressed="false">01 / Deskew</button><button class="stage-btn " data-stage="1" aria-pressed="false">02 / Crop</button><button class="stage-btn " data-stage="2" aria-pressed="false">03 / GP</button><button class="stage-btn " data-stage="3" aria-pressed="false">04 / CDE</button><button class="stage-btn active" data-stage="4" aria-pressed="true">05 / PEP + Detect</button></div><p id="pep-explain" aria-live="polite"></p><small class="demo-note"><span data-vi="Minh họa tổng hợp, không phải ảnh mộc bản thực nghiệm." data-en="Synthetic illustration, not a real experimental woodblock image.">Minh họa tổng hợp, không phải ảnh mộc bản thực nghiệm.</span></small><a class="repo-link" href="https://github.com/TienManh-Manilife/PEP-detection#3-experimental-results" target="_blank" rel="noopener noreferrer"><span data-vi="Kết quả thực nghiệm thật ↗" data-en="Actual experimental results ↗">Kết quả thực nghiệm thật ↗</span></a></div></div></div>
+<div class="play-panel panel" id="play-rag" hidden><div class="play-header"><div><span class="mono accent">NLP / SIMULATION</span><h3>EH-RAG · Evidence Gate</h3><p data-vi="Chọn tình huống, rồi theo dõi từng bước quyết định." data-en="Choose a scenario and follow each decision stage.">Chọn tình huống, rồi theo dõi từng bước quyết định.</p></div><a class="repo-link" href="./research/eh-rag.html">Case study ↗</a></div><div class="play-grid"><div class="rag-flow" id="rag-flow"></div><div class="play-controls"><label for="rag-scenario"><span data-vi="Tình huống minh họa" data-en="Illustrative scenario">Tình huống minh họa</span></label><select id="rag-scenario"><option value="enough">Đủ bằng chứng / Sufficient evidence</option><option value="low">Thiếu bằng chứng / Insufficient evidence</option><option value="verify">Cần xác minh / Verification required</option></select><div class="demo-terminal"><span class="mono">TRACE / SIMULATION</span><p id="rag-log" aria-live="polite"></p></div><div class="play-actions"><button class="btn secondary" id="rag-reset">Reset</button><button class="btn primary" id="rag-next"><span data-vi="Bước tiếp theo →" data-en="Next step →">Bước tiếp theo →</span></button></div><small class="demo-note"><span data-vi="Giá trị bằng chứng và câu hỏi mẫu chỉ để mô phỏng; không chạy LLM." data-en="Evidence scores and queries are illustrative; no LLM is invoked.">Giá trị bằng chứng và câu hỏi mẫu chỉ để mô phỏng; không chạy LLM.</span></small></div></div></div>
+<div class="play-panel panel" id="play-nlp" hidden><div class="play-header"><div><span class="mono" style="color:#b8a2ff">NLP / SIMULATION</span><h3>HLK-ViT5 · Select & Rerank</h3><p data-vi="Theo dõi cách chọn ngữ cảnh và xếp hạng bản tóm tắt." data-en="Explore context selection and candidate reranking.">Theo dõi cách chọn ngữ cảnh và xếp hạng bản tóm tắt.</p></div><a class="repo-link" href="./research/hlk-vit5.html">Case study ↗</a></div><div class="play-grid"><div class="nlp-flow" id="nlp-flow"></div><div class="play-controls"><label for="nlp-sample"><span data-vi="Văn bản mẫu" data-en="Sample document">Văn bản mẫu</span></label><select id="nlp-sample"><option value="0">Thư viện / Library</option><option value="1">Môi trường / Environment</option></select><div class="demo-terminal"><span class="mono">TRACE / SIMULATION</span><p id="nlp-log" aria-live="polite"></p></div><div class="play-actions"><button class="btn secondary" id="nlp-reset">Reset</button><button class="btn primary" id="nlp-next"><span data-vi="Bước tiếp theo →" data-en="Next step →">Bước tiếp theo →</span></button></div><small class="demo-note"><span data-vi="Văn bản và ứng viên tự tạo để giải thích thuật toán; không phải output ViT5." data-en="Original synthetic samples and candidates explain the algorithm; not ViT5 outputs.">Văn bản và ứng viên tự tạo để giải thích thuật toán; không phải output ViT5.</span></small></div></div></div>
+</section>
+<section id="experiments" class="section wrap "><div class="section-head reveal"><span class="section-no">05 / EXPERIMENTAL DASHBOARD</span><h2><span class="gradient" data-vi="Đo lường, không phỏng đoán." data-en="Measure, don't guess.">Đo lường, không phỏng đoán.</span></h2><p data-vi="Chọn một nghiên cứu hoặc phép ablation để so sánh số liệu báo cáo. Mỗi phép đo có phạm vi riêng." data-en="Select a study or ablation to compare reported metrics. Each metric has its own scope.">Chọn một nghiên cứu hoặc phép ablation để so sánh số liệu báo cáo. Mỗi phép đo có phạm vi riêng.</p></div><div class="panel dashboard reveal"><div class="dash-top"><label for="experiment-select"><span data-vi="Thực nghiệm" data-en="Experiment">Thực nghiệm</span></label><select id="experiment-select"><option value="pep">PEP · mIoU</option><option value="ablation">PEP · Ablation mIoU</option><option value="rag">EH-RAG · Recall@1</option><option value="pass">EH-RAG · Overall Pass</option><option value="nlp">HLK-ViT5 · ROUGE-1</option><option value="hall">HLK-ViT5 · Hallucination Rate</option></select></div><div id="experiment-chart" class="experiment-chart" aria-live="polite"></div><p id="experiment-note" class="demo-note"></p><a id="experiment-source" class="repo-link" target="_blank" rel="noopener noreferrer"><span data-vi="Nguồn và thiết lập benchmark ↗" data-en="Source &amp; benchmark setup ↗">Nguồn và thiết lập benchmark ↗</span></a></div></section>
       <section class="section wrap supporting-work" id="supporting-work">
         <div class="section-head reveal">
-          <span class="section-no">03 / COMPLEMENTARY ENGINEERING</span>
+          <span class="section-no">06 / COMPLEMENTARY ENGINEERING</span>
           <h2>Kỹ thuật <span class="gradient">bổ trợ.</span></h2>
           <p>
             Bốn dự án thể hiện nền tảng thiết kế hệ thống, cơ sở dữ liệu, thuật
@@ -235,7 +248,7 @@
       </section>
       <section class="section wrap" id="stack">
         <div class="section-head reveal">
-          <span class="section-no">04 / TECH STACK</span>
+          <span class="section-no">07 / TECH STACK</span>
           <h2>Công nghệ trong <span class="gradient">hộp công cụ.</span></h2>
           <p>
             AI, Computer Vision và NLP là bộ kỹ năng trọng tâm; dữ liệu và triển
@@ -295,7 +308,7 @@
       </section>
       <section class="section wrap" id="journey">
         <div class="section-head reveal">
-          <span class="section-no">05 / TIMELINE</span>
+          <span class="section-no">08 / TIMELINE</span>
           <h2>Mỗi bước là <span class="gradient">một lần tiến bộ.</span></h2>
         </div>
         <div class="timeline">
@@ -337,10 +350,11 @@
           </article>
         </div>
       </section>
+<section id="outputs" class="section wrap "><div class="section-head reveal"><span class="section-no">09 / RESEARCH OUTPUTS</span><h2><span class="gradient" data-vi="Từ mã nguồn đến mô hình." data-en="From source to models.">Từ mã nguồn đến mô hình.</span></h2><p data-vi="Các tài nguyên công khai đã xác minh. Không liệt kê bài báo hoặc chứng chỉ chưa có xác nhận." data-en="Verified public resources. No unverified publications or certificates.">Các tài nguyên công khai đã xác minh. Không liệt kê bài báo hoặc chứng chỉ chưa có xác nhận.</p></div><div class="output-grid"><a class="panel output-card reveal" href="https://huggingface.co/tmanh217/hlk-vit5" target="_blank" rel="noopener noreferrer"><span class="mono accent">01 / MODEL HUB</span><h3>HLK-ViT5 ↗</h3><p>Hugging Face · Model card</p></a><a class="panel output-card reveal" href="https://github.com/TienManh-Manilife/PEP-detection" target="_blank" rel="noopener noreferrer"><span class="mono accent">02 / EVALUATION</span><h3>PEP-detection ↗</h3><p>Architecture · Results · Ablation</p></a><a class="panel output-card reveal" href="https://github.com/TienManh-Manilife/EH-RAG" target="_blank" rel="noopener noreferrer"><span class="mono accent">03 / REPRODUCIBILITY</span><h3>EH-RAG ↗</h3><p>README · Benchmark V200</p></a><a class="panel output-card reveal" href="https://github.com/TienManh-Manilife" target="_blank" rel="noopener noreferrer"><span class="mono accent">04 / DEVELOPMENT</span><h3>GitHub ↗</h3><p>Public repositories · Contributions</p></a></div><div class="panel activity-panel reveal"><div><h3>GitHub Activity</h3><p data-vi="Xem hoạt động công khai trực tiếp tại GitHub; không yêu cầu token." data-en="View public activity directly on GitHub; no token required.">Xem hoạt động công khai trực tiếp tại GitHub; không yêu cầu token.</p></div><button id="load-activity" class="btn secondary"><span data-vi="Tải hoạt động gần đây" data-en="Load recent activity">Tải hoạt động gần đây</span></button><div id="activity-result" aria-live="polite"></div></div></section>
       <section class="section wrap contact" id="contact">
         <div class="contact-panel reveal">
           <div class="contact-orb" aria-hidden="true"></div>
-          <span class="section-no">06 / GET IN TOUCH</span>
+          <span class="section-no">10 / GET IN TOUCH</span>
           <h2>
             Let's build<br /><span class="gradient">something meaningful.</span>
           </h2>
@@ -359,7 +373,7 @@
               >Gửi email ↗</a
             >
           </div>
-          <small>AI · RESEARCH · ENGINEERING</small>
+          <div class="extra-actions"><a class="btn secondary" href="./cv.html"><span data-vi="Hồ sơ in / lưu PDF" data-en="Printable CV / save PDF">Hồ sơ in / lưu PDF</span> ↗</a><button class="btn secondary" id="print-page"><span data-vi="In portfolio" data-en="Print portfolio">In portfolio</span> ↗</button></div><small>AI · RESEARCH · ENGINEERING</small>
         </div>
       </section>
     </main>
@@ -371,6 +385,7 @@
       ><a href="#home">BACK TO TOP ↑</a>
     </footer>
     <button class="backtop" aria-label="Về đầu trang">↑</button>
+    <dialog id="command" aria-labelledby="command-title"><div class="dialog-inner"><button class="close" id="command-close" aria-label="Close search">×</button><h2 id="command-title">Command Palette</h2><label class="sr-only" for="command-input">Search portfolio</label><input id="command-input" type="search" placeholder="Search / Tìm kiếm…" autocomplete="off"><div id="command-list" role="list"></div><small>↑ ↓ / Enter / Esc</small></div></dialog>
     <dialog id="detail" aria-labelledby="detail-title">
       <div class="dialog-inner">
         <button id="close-detail" class="close" aria-label="Đóng chi tiết">
