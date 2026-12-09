@@ -36,7 +36,7 @@ const intro=q('#cinematic-intro');if(!recruiter&&!reduce&&!sessionStorageSafe())
 function sessionStorageSafe(){try{if(sessionStorage.getItem('ntm-intro'))return true;sessionStorage.setItem('ntm-intro','1');return false}catch{return true}}
 if(matchMedia('(pointer:fine)').matches){const cursor=q('#cursor-orb');addEventListener('pointermove',e=>{if(reduce)return;cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';cursor.classList.add('ready');cursor.classList.toggle('over',!!e.target.closest('button,a,input,select'));},{passive:true});qa('.core-project').forEach(card=>card.addEventListener('pointermove',e=>{if(reduce)return;const r=card.getBoundingClientRect();card.style.setProperty('--shine-x',(e.clientX-r.left)+'px');card.style.setProperty('--shine-y',(e.clientY-r.top)+'px')},{passive:true}))}
 const scenes=qa('#home,#interests,#work,#experiments,#supporting-work,#outputs,#contact');
-const colors=['#7772ee','#e4a171','#65d9cd','#a18bf5','#7599ec','#9b83ee','#67e8df'];
+const colors=['#7772ee','#e4a171','#65d9cd','#65d9cd','#7599ec','#9b83ee','#67e8df'];
 let pending=false;function scene(){let i=0;scenes.forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.5)i=j});root.style.setProperty('--scene-color',colors[i]);root.style.setProperty('--scroll-tilt',Math.min(1,scrollY/innerHeight));pending=false}
 addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(scene)}},{passive:true});scene();
 qa('.section-head h2').forEach(el=>{el.classList.add('cinematic-title')});
@@ -54,6 +54,28 @@ let activityLoaded=false,activityData=[],activityError=false;
 function renderActivity(){const el=q('#activity-result');el.replaceChildren();if(activityError){el.textContent=tr('Không tải được API công khai. Xem hoạt động trên GitHub.','Public API unavailable. View activity on GitHub.');return}if(!activityData.length){el.textContent=tr('Không có sự kiện công khai gần đây.','No recent public events returned.');return}activityData.forEach(event=>{const a=document.createElement('a');a.href='https://github.com/'+event.repo;a.target='_blank';a.rel='noopener noreferrer';a.textContent=event.type+' · '+event.repo+' · '+event.date;el.append(a)})}
 q('#load-activity').onclick=async()=>{const btn=q('#load-activity');btn.disabled=true;q('#activity-result').textContent=tr('Đang tải…','Loading…');try{const response=await fetch('https://api.github.com/users/TienManh-Manilife/events/public?per_page=10',{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw Error('HTTP '+response.status);const items=await response.json();activityData=items.filter(x=>x.repo&&/^[\w.-]+\/[\w.-]+$/.test(x.repo.name)).slice(0,5).map(x=>({type:x.type.replace(/Event$/,''),repo:x.repo.name,date:x.created_at.slice(0,10)}));activityError=false}catch{activityError=true}activityLoaded=true;btn.disabled=false;renderActivity()};
 
-if('IntersectionObserver' in window){const projectMotionObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('motion-active',e.isIntersecting)),{threshold:0.05});qa('.project-visual').forEach(el=>projectMotionObserver.observe(el));}else qa('.project-visual').forEach(el=>el.classList.add('motion-active'));
-applyTheme();applyMode();applyLang();
+const animatedCards=qa('.project-visual');
+const offscreen=new WeakSet();
+function syncProjectMotion(){
+  const stop=root.classList.contains('no-motion')||root.classList.contains('recruiter')||document.hidden;
+  animatedCards.forEach(el=>{
+    const paused=stop||offscreen.has(el);
+    el.classList.toggle('motion-paused',paused);
+    const svg=el.querySelector('svg');
+    if(svg&&typeof svg.pauseAnimations==='function'&&typeof svg.unpauseAnimations==='function'){
+      if(paused)svg.pauseAnimations();else svg.unpauseAnimations();
+    }
+  });
+}
+if('IntersectionObserver' in window){
+  const projectMotionObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)offscreen.delete(e.target);else offscreen.add(e.target)});
+    syncProjectMotion();
+  },{threshold:0});
+  animatedCards.forEach(el=>projectMotionObserver.observe(el));
+}
+if('MutationObserver' in window)new MutationObserver(syncProjectMotion).observe(root,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',syncProjectMotion);
+
+applyTheme();applyMode();applyLang();syncProjectMotion();
 })();
