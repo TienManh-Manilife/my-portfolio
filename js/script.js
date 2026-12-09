@@ -7,7 +7,7 @@ const projects=[
     "sub": "Proposed Enhanced Pipeline · Hán–Nôm Text Detection",
     "category": "COMPUTER VISION",
     "filter": "vision",
-    "type": "RESEARCH PROJECT · FORK",
+    "type": "LAB RESEARCH · TEAM PROJECT",
     "color": "#f3b48c",
     "art": "wood",
     "repo": "PEP-detection",
@@ -28,6 +28,14 @@ const projects=[
       [
         "+4.94 pp",
         "So với ICICPE-2026"
+      ],
+      [
+        "+17.86 pp",
+        "mIoU vs raw"
+      ],
+      [
+        "88.23%",
+        "F1-score"
       ]
     ],
     "story": [
@@ -66,20 +74,103 @@ const projects=[
       ]
     },
     "points": [
-      "Phần nghiên cứu: pipeline tiền xử lý ảnh mộc bản; repository là bản fork của dự án nhóm, không tuyên bố sở hữu toàn bộ mã nguồn.",
+      "Đóng góp cá nhân: thiết kế pipeline tiền xử lý ảnh mộc bản; repository là bản fork của dự án nhóm, không tuyên bố sở hữu toàn bộ mã nguồn.",
       "Giữ cố định PP-OCRv6 Medium Detection; PEP là tiền xử lý, không phải detector và không đánh giá độ chính xác nhận dạng ký tự.",
       "401 ảnh validation dùng chọn cấu hình; 2.350 ảnh test độc lập từ Đại Nam thực lục, Tế Xuyên và BTHN. Toàn tập bao gồm 149 ảnh GT rỗng.",
       "So với Raw: +17,8638 điểm phần trăm mIoU; so với ICICPE-2026: +4,9448 điểm phần trăm. F1 toàn tập đạt 88,2341%.",
       "Ablation: bỏ Crop giảm 9,3248 điểm phần trăm mIoU; bỏ GP và CDE giảm 8,6953 điểm phần trăm. Hiệu quả khác nhau giữa các nguồn ảnh.",
       "Nguồn: README và evaluation_summary.csv của PEP-detection; kết quả do nhóm báo cáo."
-    ]
+    ],
+    "role": "Image Preprocessing Pipeline Designer",
+    "date": "Aug. 2026 – Nov. 2026"
+  },
+  {
+    "title": "SARB & HNFE",
+    "sub": "Seasonal Analogue Residual Boosting · Heterogeneous Neural Forecasting Ensemble",
+    "category": "MACHINE LEARNING / TIME SERIES / XAI",
+    "filter": "ai",
+    "type": "ACADEMIC PROJECT · TEAM LEAD",
+    "color": "#86c8ff",
+    "art": "forecast",
+    "repo": "sarb-hnfe",
+    "featured": true,
+    "desc": "Nghiên cứu dự báo doanh số đa chuỗi, đa bước trên Corporación Favorita: đề xuất SARB (Non-DL) và HNFE (Deep Learning), kết hợp đánh giá theo thời gian và XAI.",
+    "tags": [
+      "Python",
+      "LightGBM",
+      "CatBoost",
+      "Neural Ensemble",
+      "Time Series",
+      "TreeSHAP",
+      "XAI"
+    ],
+    "metrics": [
+      [
+        "−20.59%",
+        "SARB · Audit vs baseline"
+      ],
+      [
+        "0.375293",
+        "HNFE · RMSLE 4 fold"
+      ],
+      [
+        "0.40233",
+        "SARB · Kaggle RMSLE"
+      ],
+      [
+        "0.36240",
+        "HNFE · Kaggle RMSLE"
+      ]
+    ],
+    "story": [
+      [
+        "Bài toán & ý tưởng",
+        "Dự báo 16 ngày cho 1.782 chuỗi cửa hàng–nhóm sản phẩm, với nhu cầu gián đoạn, mùa vụ, khuyến mãi và phân phối lệch. So sánh hai hướng tiếp cận: boosting dựa trên mức nền mùa vụ và neural ensemble dị thể."
+      ],
+      [
+        "Cải tiến cốt lõi",
+        "SARB: Seasonal Analogue Baseline, LightGBM direct/residual, CatBoost residual, ensemble theo family. HNFE: sáu loại mạng chuyên biệt, multi-seed, tổ hợp 11 member và hậu xử lý."
+      ],
+      [
+        "Kết quả & đánh đổi",
+        "SARB đạt Audit RMSLE 0,400890 (giảm 20,59% so với baseline 0,504823), Kaggle 0,40233. HNFE Uniform + PP đạt RMSLE trung bình 0,375293 trên bốn fold; Family LOFO đạt 0,375022. Hai thiết lập đánh giá khác nhau, không dùng các điểm này để kết luận mô hình nào thắng trực tiếp. HNFE đạt Kaggle RMSLE 0,36240 theo CV cập nhật tháng 12/2026; kết quả do nhóm báo cáo, chưa xác minh độc lập trên Kaggle."
+      ]
+    ],
+    "comparison": {
+      "label": "SARB · Audit RMSLE ↓",
+      "max": 0.6,
+      "rows": [
+        [
+          "Seasonal baseline",
+          0.504823,
+          "0.504823"
+        ],
+        [
+          "SARB",
+          0.40089,
+          "0.400890"
+        ]
+      ]
+    },
+    "points": [
+      "Trưởng nhóm 4 thành viên; phụ trách cả hai mô hình SARB và HNFE.",
+      "3.000.888 bản ghi train, 54 cửa hàng, 33 nhóm sản phẩm; 1.782 chuỗi × 16 ngày = 28.512 dự báo. Mục tiêu log1p và RMSLE; phân biệt zero quan sát với thiếu dữ liệu.",
+      "SARB: 142 đặc trưng, baseline seasonal analogue, hai nhánh LightGBM và một CatBoost; trọng số thích nghi theo family học trên Development, Audit không dùng để chọn trọng số.",
+      "SARB family Development mean 0,377077; LOFO 0,377680; Audit 0,400890 so với baseline 0,504823; Kaggle 0,40233. TreeSHAP và grouped Shapley giải thích hành vi, không chứng minh nhân quả.",
+      "HNFE: HurdleNet, Matched HurdleNet, StoreNet, FactorNet, AdaptiveNet và FamilyGraph; tám seed mới mỗi loại, kết hợp member lịch sử, tổng 11 member. AdaptiveNet dùng thêm CalendarNet.",
+      "HNFE: Uniform + PP 0,375293; Family fit-all 0,373730; Family LOFO 0,375022. Fit-all không phải đánh giá độc lập; fold 4 không phải Audit. Chênh lệch nhỏ chưa chứng minh ưu thế thống kê.",
+      "HNFE XAI: phân rã đóng góp theo member, trọng số hiệu dụng và độ nhạy khi loại member. 240 lượt fit của sáu nhánh, 280 mạng tính cả CalendarNet; khoảng 276,5 phút theo báo cáo.",
+      "Nguồn: SARB/SARB.md và HNFE/HNFE.md; kết quả nhóm báo cáo. HNFE đạt Kaggle RMSLE 0,36240 theo CV cập nhật tháng 12/2026; kết quả do nhóm báo cáo, chưa xác minh độc lập trên Kaggle."
+    ],
+    "role": "Team Leader & ML/DL Model Developer",
+    "date": "Oct. 2026 – Dec. 2026"
   },
   {
     "title": "EH-RAG",
     "sub": "Evidence-aware Hybrid Retrieval-Augmented Generation",
     "category": "AI / NLP / LLM",
     "filter": "ai",
-    "type": "TEAM RESEARCH PROJECT",
+    "type": "ACADEMIC TEAM PROJECT",
     "color": "#67e8df",
     "art": "rag",
     "repo": "EH-RAG",
@@ -101,6 +192,18 @@ const projects=[
       [
         "+13 pp",
         "Overall Pass vs Lexical"
+      ],
+      [
+        "0.9370",
+        "MRR@5 · Retrieval-only"
+      ],
+      [
+        "100%",
+        "Handoff recall · 40/40"
+      ],
+      [
+        "−61.54%",
+        "False handoffs"
       ]
     ],
     "story": [
@@ -144,20 +247,23 @@ const projects=[
       ]
     },
     "points": [
+      "Đóng góp cá nhân: thiết kế và triển khai toàn bộ kiến trúc EH-RAG.",
       "Evidence Score E = 0,55C + 0,45S; RRF kết hợp điểm thưởng bằng chứng +0,03E. Hai ngưỡng 0,24 và 0,38 kiểm soát generation và handoff.",
       "Benchmark V200 gồm 160 câu có căn cứ và 40 câu cần chuyển tiếp, 4 cấu hình retrieval-only và 5 cấu hình end-to-end; 1.800 lượt xử lý.",
       "So với Lexical: Recall@1 tăng 7,50 điểm phần trăm, Overall Pass tăng 13 điểm phần trăm, chuyển tiếp nhầm giảm từ 26 xuống 10.",
       "Không bỏ sót 40 trường hợp cần chuyển tiếp trong tập thử. Standard Hybrid và w/o Gate đạt Overall Pass 82%, cao hơn EH-RAG Full 0,5 điểm phần trăm; không khẳng định Full thắng mọi tiêu chí.",
       "Triển khai nội bộ bằng Streamlit, Ollama, SQLite và Docker Compose với quy trình khách hàng/nhân viên/quản trị; dữ liệu doanh nghiệp giả lập.",
       "Nguồn: README, metrics_summary.csv và paired_comparison.csv. Kết quả nhóm báo cáo; dữ liệu dự đoán chi tiết của lượt chạy không còn đầy đủ."
-    ]
+    ],
+    "role": "RAG Architecture Designer & Developer",
+    "date": "Oct. 2026 – Dec. 2026"
   },
   {
     "title": "NLP-HLK-ViT5",
     "sub": "Long-context Vietnamese Text Summarization",
     "category": "NLP / GENERATIVE AI",
     "filter": "ai",
-    "type": "TEAM RESEARCH PROJECT",
+    "type": "ACADEMIC TEAM PROJECT",
     "color": "#b8a2ff",
     "art": "nlp",
     "repo": "NLP-HLK-ViT5",
@@ -178,6 +284,14 @@ const projects=[
       [
         "+4.77 pp",
         "ROUGE-1 vs vit5-news"
+      ],
+      [
+        "98.54%",
+        "Number consistency"
+      ],
+      [
+        "0.5184",
+        "ROUGE-1"
       ]
     ],
     "story": [
@@ -216,85 +330,16 @@ const projects=[
       ]
     },
     "points": [
-      "Đóng góp cá nhân được README ghi nhận: thiết kế pipeline Selective Long-Context, MMR và Reranker.",
+      "Đóng góp cá nhân: thiết kế giải pháp Selective Long-Context, MMR, Reranker và fine-tune ViT5.",
       "Chunk theo câu với overlap 1 câu; chọn tối đa 4 chunk đại diện, bảo toàn thứ tự gốc và giới hạn prompt 1.024 token.",
       "Fine-tune ViT5-base; định hướng bằng từ khóa, tạo 5 ứng viên và xếp hạng lại theo factuality.",
       "ROUGE-2 = 0,2932; ROUGE-L = 0,3434; Entity Precision = 81,81%; Contradiction Rate = 2,11%.",
       "So với Nishikyen/vit5-vietnamese-news: ROUGE-1 +0,0477; Hallucination Rate −6,49 điểm phần trăm; thời gian inference 8,0535 s so với 3,5313 s. Đánh đổi độ trễ lấy chất lượng.",
       "Nguồn: README và benchmark 300 mẫu của nhóm; không suy rộng ra mọi tập dữ liệu."
     ],
-    "model": "https://huggingface.co/tmanh217/hlk-vit5"
-  },
-  {
-    "title": "SARB & HNFE",
-    "sub": "Seasonal Analogue Residual Boosting · Heterogeneous Neural Forecasting Ensemble",
-    "category": "MACHINE LEARNING / TIME SERIES / XAI",
-    "filter": "ai",
-    "type": "TEAM LEAD · BOTH MODELS",
-    "color": "#86c8ff",
-    "art": "forecast",
-    "repo": "sarb-hnfe",
-    "featured": true,
-    "desc": "Nghiên cứu dự báo doanh số đa chuỗi, đa bước trên Corporación Favorita: đề xuất SARB (Non-DL) và HNFE (Deep Learning), kết hợp đánh giá theo thời gian và XAI.",
-    "tags": [
-      "Python",
-      "LightGBM",
-      "CatBoost",
-      "Neural Ensemble",
-      "Time Series",
-      "TreeSHAP",
-      "XAI"
-    ],
-    "metrics": [
-      [
-        "−20.59%",
-        "SARB · Audit vs baseline"
-      ],
-      [
-        "0.375293",
-        "HNFE · RMSLE 4 fold"
-      ]
-    ],
-    "story": [
-      [
-        "Bài toán & ý tưởng",
-        "Dự báo 16 ngày cho 1.782 chuỗi cửa hàng–nhóm sản phẩm, với nhu cầu gián đoạn, mùa vụ, khuyến mãi và phân phối lệch. So sánh hai hướng tiếp cận: boosting dựa trên mức nền mùa vụ và neural ensemble dị thể."
-      ],
-      [
-        "Cải tiến cốt lõi",
-        "SARB: Seasonal Analogue Baseline, LightGBM direct/residual, CatBoost residual, ensemble theo family. HNFE: sáu loại mạng chuyên biệt, multi-seed, tổ hợp 11 member và hậu xử lý."
-      ],
-      [
-        "Kết quả & đánh đổi",
-        "SARB đạt Audit RMSLE 0,400890 (giảm 20,59% so với baseline 0,504823), Kaggle 0,40233. HNFE Uniform + PP đạt RMSLE trung bình 0,375293 trên bốn fold; Family LOFO đạt 0,375022. Hai thiết lập đánh giá khác nhau, không dùng các điểm này để kết luận mô hình nào thắng trực tiếp."
-      ]
-    ],
-    "comparison": {
-      "label": "SARB · Audit RMSLE ↓",
-      "max": 0.6,
-      "rows": [
-        [
-          "Seasonal baseline",
-          0.504823,
-          "0.504823"
-        ],
-        [
-          "SARB",
-          0.40089,
-          "0.400890"
-        ]
-      ]
-    },
-    "points": [
-      "Trưởng nhóm 4 thành viên; phụ trách cả hai mô hình SARB và HNFE.",
-      "3.000.888 bản ghi train, 54 cửa hàng, 33 nhóm sản phẩm; 1.782 chuỗi × 16 ngày = 28.512 dự báo. Mục tiêu log1p và RMSLE; phân biệt zero quan sát với thiếu dữ liệu.",
-      "SARB: 142 đặc trưng, baseline seasonal analogue, hai nhánh LightGBM và một CatBoost; trọng số thích nghi theo family học trên Development, Audit không dùng để chọn trọng số.",
-      "SARB family Development mean 0,377077; LOFO 0,377680; Audit 0,400890 so với baseline 0,504823; Kaggle 0,40233. TreeSHAP và grouped Shapley giải thích hành vi, không chứng minh nhân quả.",
-      "HNFE: HurdleNet, Matched HurdleNet, StoreNet, FactorNet, AdaptiveNet và FamilyGraph; tám seed mới mỗi loại, kết hợp member lịch sử, tổng 11 member. AdaptiveNet dùng thêm CalendarNet.",
-      "HNFE: Uniform + PP 0,375293; Family fit-all 0,373730; Family LOFO 0,375022. Fit-all không phải đánh giá độc lập; fold 4 không phải Audit. Chênh lệch nhỏ chưa chứng minh ưu thế thống kê.",
-      "HNFE XAI: phân rã đóng góp theo member, trọng số hiệu dụng và độ nhạy khi loại member. 240 lượt fit của sáu nhánh, 280 mạng tính cả CalendarNet; khoảng 276,5 phút theo báo cáo.",
-      "Nguồn: SARB/SARB.md và HNFE/HNFE.md. Kết quả nhóm báo cáo; chưa ghi nhận điểm Kaggle HNFE trong tài liệu đã đọc."
-    ]
+    "model": "https://huggingface.co/tmanh217/hlk-vit5",
+    "role": "Solution Design & Model Fine-tuning",
+    "date": "Aug. 2026"
   },
   {
     "title": "Adaptive Load Balancing",
@@ -406,6 +451,38 @@ const projects=[
     ]
   }
 ];
+
+// Decorative vector motion only; no model execution or measured data.
+function motionOverlay(kind){
+  const dot=(x,y,dx,dy,delay=0,r=4)=>'<circle class="motion-packet" cx="'+x+'" cy="'+y+'" r="'+r+'" style="--dx:'+dx+'px;--dy:'+dy+'px;--delay:'+delay+'s"/>';
+  const ping=(x,y,r,delay=0)=>'<circle class="motion-ping" cx="'+x+'" cy="'+y+'" r="'+r+'" style="--delay:'+delay+'s"/>';
+  let m='';
+  if(kind==='wood'){
+    m='<g class="motion-scan"><rect x="327" y="39" width="124" height="12" rx="4" fill="currentColor" opacity=".26"/><path d="M327 49H452" stroke="currentColor" stroke-width="2"/></g>';
+    for(let i=0;i<4;i++)m+='<rect class="motion-detect" x="337" y="'+(46+i*26)+'" width="103" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2.4" style="--delay:'+(i*.32)+'s"/>';
+    m+=dot(248,100,64,0,.2);
+  }else if(kind==='rag'){
+    m=dot(88,100,40,0,0)+dot(128,60,49,0,.65)+dot(128,140,49,0,.95)+dot(249,60,25,40,1.5)+dot(249,140,25,-40,1.8)+dot(274,100,20,0,2)+ping(342,100,46,2.1)+dot(389,100,62,-40,2.6)+dot(389,100,62,40,3);
+  }else if(kind==='nlp'){
+    for(let i=0;i<4;i++)m+=dot(125+i*8,100,40,0,i*.2,3);
+    m+=dot(215,100,34,0,.8)+ping(299,100,42,1.1)+dot(349,100,41,0,1.6)+dot(465,100,32,0,2.1)+ping(521,100,23,2.6);
+  }else if(kind==='forecast'){
+    m=dot(106,100,60,-47,0)+dot(106,100,60,47,.3)+dot(286,53,57,47,1)+dot(286,147,57,-47,1.3)+ping(388,100,45,1.8)+'<path class="motion-curve" d="M455 132L468 109L480 118L493 82L505 91L518 64L531 77L546 49" fill="none" stroke="currentColor" stroke-width="3" pathLength="100"/>';
+  }else if(kind==='network'){
+    m=dot(112,100,78,0,0)+ping(250,100,59,.7);
+    [48,100,152].forEach((y,i)=>{m+=dot(310,100,60,0,.75+i*.35)+dot(370,100,42,y-100,1.45+i*.35)+ping(462,y,30,2+i*.35)});
+    m+=dot(462,187,-212,0,2.7);
+  }else if(kind==='db'){
+    m=ping(110,93,58,0)+ping(400,93,58,.6)+dot(180,100,49,0,.35)+dot(335,100,-10,0,.9)+ping(277,100,45,1.4);
+    for(let i=0;i<2;i++)m+='<path class="motion-db" d="M45 '+(70+i*30)+' Q110 '+(108+i*30)+' 175 '+(70+i*30)+' M335 '+(70+i*30)+' Q400 '+(108+i*30)+' 465 '+(70+i*30)+'" stroke="currentColor" stroke-width="2" fill="none" style="--delay:'+(i*.5)+'s"/>';
+  }else if(kind==='game'){
+    m='<g class="motion-move"><rect x="288" y="108" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M292 112L302 122M302 112L292 122" stroke="currentColor" stroke-width="2"/></g><path class="motion-curve" d="M244 64L298 118" stroke="currentColor" stroke-width="3" fill="none" pathLength="100"/>'+ping(298,118,17,1.3);
+  }else if(kind==='bricks'){
+    m='<g class="motion-ball"><circle cx="280" cy="158" r="5.5" fill="#fff"/></g><rect class="motion-brick" x="306" y="76" width="40" height="15" rx="3" fill="currentColor" style="--delay:1s"/><rect class="motion-paddle" x="237" y="165" width="86" height="7" rx="3" fill="currentColor"/>';
+  }
+  return '<g class="motion-layer" aria-hidden="true">'+m+'</g>';
+}
+
 // All graphics are illustrative SVG diagrams, not screenshots or benchmark plots.
 function visual(kind){const node=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#111d30" stroke="currentColor" stroke-opacity=".75"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="11" fill="#ecf4ff" font-family="monospace">${t}</text>`;const path=(d)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7" class="trace"/>`;let s='';
 if(kind==='rag'){s=path('M86 100H128V60H178M128 100V140H178M248 60H274V100H296M248 140H274V100')+node(16,82,70,36,'QUERY')+node(178,42,70,36,'BM25')+node(178,122,70,36,'BGE-M3')+node(296,81,92,38,'GATE')+path('M388 100H422V60H451M422 100V140H451')+node(451,42,91,36,'ANSWER')+node(451,122,91,36,'HUMAN');}
@@ -414,15 +491,15 @@ else if(kind==='forecast'){s=node(14,78,92,44,'HISTORY')+path('M106 100H130V53H1
 else if(kind==='network'){s=path('M112 100H190M310 100H370V48H412M370 100H412M370 100V152H412')+node(25,82,87,36,'CLIENT')+node(190,73,120,54,'GATEWAY')+node(412,31,100,34,'BACKEND A')+node(412,83,100,34,'BACKEND B')+node(412,135,100,34,'BACKEND C')+path('M462 169V187H250V127');}
 else if(kind==='db'){for(let j=0;j<2;j++){const x=110+j*290;s+=`<g transform="translate(${x} 50)" fill="#142334" stroke="currentColor"><path d="M-65 12V96C-65 120 65 120 65 96V12"/><ellipse cx="0" cy="12" rx="65" ry="20"/><path d="M-65 44C-65 68 65 68 65 44M-65 74C-65 98 65 98 65 74" fill="none" opacity=".6"/></g><text x="${x}" y="${j?178:178}" fill="#ecf4ff" text-anchor="middle" font-size="12" font-family="monospace">${j?'MySQL':'MongoDB'}</text>`;}s+=path('M180 100H230M325 100H335')+node(230,82,95,36,'COMPARE');}
 else if(kind==='floor'){s=`<g fill="#192c3b" stroke="currentColor" stroke-width="2"><rect x="124" y="32" width="312" height="136" rx="3"/><rect x="131" y="39" width="112" height="53" fill="#67e8df24"/><rect x="250" y="39" width="83" height="53" fill="#b197ff26"/><rect x="340" y="39" width="89" height="122" fill="#fa92d829"/><rect x="131" y="112" width="112" height="49" fill="#b197ff25"/><rect x="250" y="112" width="83" height="49" fill="#67e8df20"/></g><g fill="#f1f6fa" font-size="10" font-family="monospace"><text x="147" y="69">ROOM A</text><text x="261" y="69">ROOM B</text><text x="355" y="105">ROOM C</text><text x="147" y="140">ROOM D</text></g><path d="M134 100H334" stroke="#67e8df" stroke-width="2" stroke-dasharray="7 5"/>`;}
-else if(kind==='wood'){s=`<rect x="108" y="40" width="126" height="120" rx="6" fill="#5f493e" stroke="currentColor"/><rect x="326" y="40" width="126" height="120" rx="6" fill="#d9cbb2" stroke="currentColor"/>`;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const glyph=['文','字','木','本','古','學'][((i*3+j)%6)];s+=`<text x="${125+j*36}" y="${65+i*26}" fill="#c2a487" opacity="${.5+(i%3)*.1}" font-size="21">${glyph}</text><text x="${343+j*36}" y="${65+i*26}" fill="#26232a" font-size="21">${glyph}</text>`;}s+=`<g stroke="currentColor" stroke-width="1.2" fill="none" opacity=".8">${Array.from({length:4},(_,i)=>`<rect x="337" y="${46+i*26}" width="103" height="24" rx="2"/>`).join('')}</g>`+path('M248 100H312')+`<text x="280" y="91" font-family="monospace" font-size="10" text-anchor="middle" fill="currentColor">OCR</text>`;}
+else if(kind==='wood'){s=`<rect x="108" y="40" width="126" height="120" rx="6" fill="#5f493e" stroke="currentColor"/><rect x="326" y="40" width="126" height="120" rx="6" fill="#d9cbb2" stroke="currentColor"/>`;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const glyph=['文','字','木','本','古','學'][((i*3+j)%6)];s+=`<text x="${125+j*36}" y="${65+i*26}" fill="#c2a487" opacity="${.5+(i%3)*.1}" font-size="21">${glyph}</text><text x="${343+j*36}" y="${65+i*26}" fill="#26232a" font-size="21">${glyph}</text>`;}s+=`<g stroke="currentColor" stroke-width="1.2" fill="none" opacity=".8">${Array.from({length:4},(_,i)=>`<rect x="337" y="${46+i*26}" width="103" height="24" rx="2"/>`).join('')}</g>`+path('M248 100H312')+`<text x="280" y="91" font-family="monospace" font-size="10" text-anchor="middle" fill="currentColor">DETECT</text>`;}
 else if(kind==='game'){for(let i=0;i<9;i++){s+=`<path d="M${208+i*18} 28V172M208 ${28+i*18}H352" stroke="currentColor" opacity=".42"/>`;}for(const [x,y,g] of [[2,2,'X'],[3,3,'X'],[4,4,'X'],[3,2,'O'],[5,5,'O'],[4,2,'O']])s+=`<text x="${208+x*18}" y="${28+y*18+5}" text-anchor="middle" fill="${g==='X'?'#67e8df':'#b197ff'}" font-size="19" font-family="monospace">${g}</text>`;s+=path('M244 64L298 118');}
 else if(kind==='bricks'){for(let i=0;i<7;i++)for(let j=0;j<3;j++){s+=`<rect x="${118+i*47}" y="${32+j*22}" width="40" height="15" rx="3" fill="currentColor" opacity="${.25+j*.22}"/>`;}s+=`<rect x="237" y="165" width="86" height="7" rx="3" fill="currentColor"/><circle cx="320" cy="115" r="6" fill="#fff" class="orbit-dot"/>`+path('M280 165L320 115L390 62');}
 else{s=node(110,36,340,128,'')+`<g font-size="13" font-family="monospace"><text x="132" y="64" fill="#67e8df">#include &lt;SDL.h&gt;</text><text x="132" y="89" fill="#c0c9e1">while (running) {</text><text x="150" y="112" fill="#b197ff">update(); render();</text><text x="132" y="138" fill="#c0c9e1">}</text></g>`;}
-return `<svg class="visual-svg" viewBox="0 0 560 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`;}
+return `<svg class="visual-svg" viewBox="0 0 560 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}${motionOverlay(kind)}</svg>`;}
 const tags=a=>a.map(x=>`<span>${x}</span>`).join('');const metrics=a=>(a||[]).map(([v,l])=>`<div class="metric"><b>${v}</b><small>${l}</small></div>`).join('');
 const storyMarkup=items=>'<div class="case-story">'+items.map(([heading,copy])=>'<div class="case-block"><h4>'+heading+'</h4><p>'+copy+'</p></div>').join('')+'</div>';
 const comparisonMarkup=c=>'<div class="case-comparison"><h4>'+c.label+'</h4>'+c.rows.map(([name,v,label],i)=>'<div class="compare-row '+(i===c.rows.length-1?'proposed':'')+'"><div class="compare-label"><span>'+name+'</span><b>'+label+'</b></div><div class="compare-track"><span style="--bar-width:'+Math.min(100,v/c.max*100)+'%"></span></div></div>').join('')+'<small>So sánh theo kết quả báo cáo của nhóm.</small></div>';
-const renderProject=(p,i)=>`<article class="project reveal ${p.featured?'core-project':'support-project'}" data-category="${p.filter}" style="--project-color:${p.color}"><div class="project-visual"><span class="visual-index">${String(i+1).padStart(2,'0')} / ${p.category}</span>${visual(p.art)}<span class="visual-caption">CONCEPT DIAGRAM / ${p.art.toUpperCase()}</span></div><div class="project-body"><div class="project-meta"><span>${p.type}</span><span>${p.featured?'FEATURED CASE STUDY':'SUPPORTING SKILL'}</span></div><h3>${p.title}</h3><p style="color:#e0e6f3;font-weight:600;margin-bottom:8px">${p.sub}</p><p>${p.desc}</p>${p.story?storyMarkup(p.story.slice(0,2)):''}${p.comparison?comparisonMarkup(p.comparison):''}<div class="tags">${tags(p.tags)}</div>${p.metrics?`<div class="metric-row">${metrics(p.metrics)}</div>`:''}<div class="project-actions"><button class="details-btn" data-project="${i}">${p.featured?'Khám phá case study':'Chi tiết dự án'} ↗</button>${p.repo?`<a class="repo-link" href="${github+p.repo}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:'<span class="repo-link">Không công khai mã nguồn</span>'}</div></div></article>`;
+const renderProject=(p,i)=>`<article class="project reveal ${p.featured?'core-project':'support-project'}" data-category="${p.filter}" style="--project-color:${p.color}"><div class="project-visual" data-art="${p.art}"><span class="visual-index">${String(i+1).padStart(2,'0')} / ${p.category}</span>${visual(p.art)}<span class="visual-caption">ANIMATED CONCEPT / ${p.art.toUpperCase()}</span></div><div class="project-body"><div class="project-meta"><span>${p.type}</span><span>${p.featured?'FEATURED CASE STUDY':'SUPPORTING PROJECT'}</span></div><h3>${p.title}</h3>${p.role?`<p class="project-role"><strong>Role:</strong> ${p.role}<br><small>${p.date}</small></p>`:""}<p style="color:#e0e6f3;font-weight:600;margin-bottom:8px">${p.sub}</p><p>${p.desc}</p>${p.story?storyMarkup(p.story.slice(0,2)):''}${p.comparison?comparisonMarkup(p.comparison):''}<div class="tags">${tags(p.tags)}</div>${p.metrics?`<div class="metric-row">${metrics(p.metrics)}</div>`:''}<div class="project-actions"><button class="details-btn" data-project="${i}">${p.featured?'Khám phá case study':'Chi tiết dự án'} ↗</button>${p.repo?`<a class="repo-link" href="${github+p.repo}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:'<span class="repo-link">Không công khai mã nguồn</span>'}</div></div></article>`;
 $('#projects').innerHTML=projects.map((p,i)=>p.featured?renderProject(p,i):'').join('');
 $('#supporting-projects').innerHTML=projects.map((p,i)=>!p.featured?renderProject(p,i):'').join('');
 const dialog=$('#detail');let previousFocus;

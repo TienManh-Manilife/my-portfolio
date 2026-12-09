@@ -1,12 +1,18 @@
-# NGUYEN TIEN MANH - MY PORTFOLIO
+# NGUYEN TIEN MANH — MY PORTFOLIO
 
-Open [Link](https://tienmanh-manilife.github.io/my-portfolio/index.html)
+[Portfolio](https://tienmanh-manilife.github.io/my-portfolio/) · [Printable web CV](cv.html)
 
-## Featured AI research
+## Featured projects
 
 - [PEP-detection](research/pep.html)
+- [SARB & HNFE](research/sarb-hnfe.html)
 - [EH-RAG](research/eh-rag.html)
-- [NLP-HLK-ViT5](research/hlk-vit5.html)
-- [SARB & HNFE](research/sarb-hnfe.html) — team lead, responsible for both forecasting models.
+- [HLK-ViT5](research/hlk-vit5.html)
 
-[Printable CV](cv.html)
+## v3.2
+
+- Profile and web CV synchronized with December 2026 CV.
+- Removed AI Playground; retained experimental dashboard.
+- Animated SVG concept illustrations for four featured and four supporting projects. These are decorative, not real inference or measured data.
+- Motion respects reduced-motion settings, recruiter mode and viewport visibility.
+- Public profile omits personal contact details; GitHub remains available.
