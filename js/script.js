@@ -226,6 +226,77 @@ const projects=[
     "model": "https://huggingface.co/tmanh217/hlk-vit5"
   },
   {
+    "title": "SARB & HNFE",
+    "sub": "Seasonal Analogue Residual Boosting · Heterogeneous Neural Forecasting Ensemble",
+    "category": "MACHINE LEARNING / TIME SERIES / XAI",
+    "filter": "ai",
+    "type": "TEAM LEAD · BOTH MODELS",
+    "color": "#86c8ff",
+    "art": "forecast",
+    "repo": "sarb-hnfe",
+    "featured": true,
+    "desc": "Nghiên cứu dự báo doanh số đa chuỗi, đa bước trên Corporación Favorita: đề xuất SARB (Non-DL) và HNFE (Deep Learning), kết hợp đánh giá theo thời gian và XAI.",
+    "tags": [
+      "Python",
+      "LightGBM",
+      "CatBoost",
+      "Neural Ensemble",
+      "Time Series",
+      "TreeSHAP",
+      "XAI"
+    ],
+    "metrics": [
+      [
+        "−20.59%",
+        "SARB · Audit vs baseline"
+      ],
+      [
+        "0.375293",
+        "HNFE · RMSLE 4 fold"
+      ]
+    ],
+    "story": [
+      [
+        "Bài toán & ý tưởng",
+        "Dự báo 16 ngày cho 1.782 chuỗi cửa hàng–nhóm sản phẩm, với nhu cầu gián đoạn, mùa vụ, khuyến mãi và phân phối lệch. So sánh hai hướng tiếp cận: boosting dựa trên mức nền mùa vụ và neural ensemble dị thể."
+      ],
+      [
+        "Cải tiến cốt lõi",
+        "SARB: Seasonal Analogue Baseline, LightGBM direct/residual, CatBoost residual, ensemble theo family. HNFE: sáu loại mạng chuyên biệt, multi-seed, tổ hợp 11 member và hậu xử lý."
+      ],
+      [
+        "Kết quả & đánh đổi",
+        "SARB đạt Audit RMSLE 0,400890 (giảm 20,59% so với baseline 0,504823), Kaggle 0,40233. HNFE Uniform + PP đạt RMSLE trung bình 0,375293 trên bốn fold; Family LOFO đạt 0,375022. Hai thiết lập đánh giá khác nhau, không dùng các điểm này để kết luận mô hình nào thắng trực tiếp."
+      ]
+    ],
+    "comparison": {
+      "label": "SARB · Audit RMSLE ↓",
+      "max": 0.6,
+      "rows": [
+        [
+          "Seasonal baseline",
+          0.504823,
+          "0.504823"
+        ],
+        [
+          "SARB",
+          0.40089,
+          "0.400890"
+        ]
+      ]
+    },
+    "points": [
+      "Trưởng nhóm 4 thành viên; phụ trách cả hai mô hình SARB và HNFE.",
+      "3.000.888 bản ghi train, 54 cửa hàng, 33 nhóm sản phẩm; 1.782 chuỗi × 16 ngày = 28.512 dự báo. Mục tiêu log1p và RMSLE; phân biệt zero quan sát với thiếu dữ liệu.",
+      "SARB: 142 đặc trưng, baseline seasonal analogue, hai nhánh LightGBM và một CatBoost; trọng số thích nghi theo family học trên Development, Audit không dùng để chọn trọng số.",
+      "SARB family Development mean 0,377077; LOFO 0,377680; Audit 0,400890 so với baseline 0,504823; Kaggle 0,40233. TreeSHAP và grouped Shapley giải thích hành vi, không chứng minh nhân quả.",
+      "HNFE: HurdleNet, Matched HurdleNet, StoreNet, FactorNet, AdaptiveNet và FamilyGraph; tám seed mới mỗi loại, kết hợp member lịch sử, tổng 11 member. AdaptiveNet dùng thêm CalendarNet.",
+      "HNFE: Uniform + PP 0,375293; Family fit-all 0,373730; Family LOFO 0,375022. Fit-all không phải đánh giá độc lập; fold 4 không phải Audit. Chênh lệch nhỏ chưa chứng minh ưu thế thống kê.",
+      "HNFE XAI: phân rã đóng góp theo member, trọng số hiệu dụng và độ nhạy khi loại member. 240 lượt fit của sáu nhánh, 280 mạng tính cả CalendarNet; khoảng 276,5 phút theo báo cáo.",
+      "Nguồn: SARB/SARB.md và HNFE/HNFE.md. Kết quả nhóm báo cáo; chưa ghi nhận điểm Kaggle HNFE trong tài liệu đã đọc."
+    ]
+  },
+  {
     "title": "Adaptive Load Balancing",
     "sub": "ALB-MTT · Distributed Systems",
     "category": "SYSTEM DESIGN",
@@ -339,6 +410,7 @@ const projects=[
 function visual(kind){const node=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#111d30" stroke="currentColor" stroke-opacity=".75"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="11" fill="#ecf4ff" font-family="monospace">${t}</text>`;const path=(d)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7" class="trace"/>`;let s='';
 if(kind==='rag'){s=path('M86 100H128V60H178M128 100V140H178M248 60H274V100H296M248 140H274V100')+node(16,82,70,36,'QUERY')+node(178,42,70,36,'BM25')+node(178,122,70,36,'BGE-M3')+node(296,81,92,38,'GATE')+path('M388 100H422V60H451M422 100V140H451')+node(451,42,91,36,'ANSWER')+node(451,122,91,36,'HUMAN');}
 else if(kind==='nlp'){s=node(24,77,100,46,'DOCUMENT')+path('M124 100H165M215 100H249M349 100H390M465 100H497')+node(165,78,50,44,'MMR')+node(249,78,100,44,'ViT5')+node(390,78,75,44,'RERANK')+node(497,78,49,44,'OUT');for(let i=0;i<4;i++)s+=`<rect x="${39+i*15}" y="${40+i*3}" width="10" height="23" rx="2" fill="currentColor" opacity="${.3+i*.13}"/>`;}
+else if(kind==='forecast'){s=node(14,78,92,44,'HISTORY')+path('M106 100H130V53H166M130 100V147H166')+node(166,32,120,42,'SARB / BOOST')+node(166,126,120,42,'HNFE / NEURAL')+path('M286 53H314V100H343M286 147H314V100')+node(343,78,90,44,'FORECAST')+path('M433 100H452');s+=`<g fill="none" stroke="currentColor" stroke-width="2"><path d="M454 148H548M454 148V42" opacity=".35"/><path d="M455 132L468 109L480 118L493 82L505 91L518 64L531 77L546 49" class="trace"/><path d="M455 132L468 118L480 122L493 92L505 100L518 76L531 86L546 62" opacity=".45"/></g>`;}
 else if(kind==='network'){s=path('M112 100H190M310 100H370V48H412M370 100H412M370 100V152H412')+node(25,82,87,36,'CLIENT')+node(190,73,120,54,'GATEWAY')+node(412,31,100,34,'BACKEND A')+node(412,83,100,34,'BACKEND B')+node(412,135,100,34,'BACKEND C')+path('M462 169V187H250V127');}
 else if(kind==='db'){for(let j=0;j<2;j++){const x=110+j*290;s+=`<g transform="translate(${x} 50)" fill="#142334" stroke="currentColor"><path d="M-65 12V96C-65 120 65 120 65 96V12"/><ellipse cx="0" cy="12" rx="65" ry="20"/><path d="M-65 44C-65 68 65 68 65 44M-65 74C-65 98 65 98 65 74" fill="none" opacity=".6"/></g><text x="${x}" y="${j?178:178}" fill="#ecf4ff" text-anchor="middle" font-size="12" font-family="monospace">${j?'MySQL':'MongoDB'}</text>`;}s+=path('M180 100H230M325 100H335')+node(230,82,95,36,'COMPARE');}
 else if(kind==='floor'){s=`<g fill="#192c3b" stroke="currentColor" stroke-width="2"><rect x="124" y="32" width="312" height="136" rx="3"/><rect x="131" y="39" width="112" height="53" fill="#67e8df24"/><rect x="250" y="39" width="83" height="53" fill="#b197ff26"/><rect x="340" y="39" width="89" height="122" fill="#fa92d829"/><rect x="131" y="112" width="112" height="49" fill="#b197ff25"/><rect x="250" y="112" width="83" height="49" fill="#67e8df20"/></g><g fill="#f1f6fa" font-size="10" font-family="monospace"><text x="147" y="69">ROOM A</text><text x="261" y="69">ROOM B</text><text x="355" y="105">ROOM C</text><text x="147" y="140">ROOM D</text></g><path d="M134 100H334" stroke="#67e8df" stroke-width="2" stroke-dasharray="7 5"/>`;}
